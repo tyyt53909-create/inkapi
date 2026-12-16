@@ -1,0 +1,522 @@
+/* ============================================================================
+   「赛博终端浅色」Cyber Terminal Light Design System ([data-ui-style="cyber"])
+   Precision Optical-White Lab HUD × Electric Cyan Telemetry × Dot-Matrix Grid
+   ============================================================================ */
+
+html[data-ui-style='cyber'],
+html[data-ui-style='cyber'][data-theme='light'] {
+  color-scheme: light;
+
+  /* Precision laboratory optical-white & ice-slate surfaces */
+  --paper: #edf3f9;
+  --paper-2: #e3ecf5;
+  --page-sheet: #f9fcff;
+  --bg: #f9fcff;
+  --surface: #edf3f9;
+  --surface-subtle: #e8f1f9;
+  --hover: #ddebf7;
+  --topbar-bg: rgba(249, 252, 255, 0.9);
+  --topbar-ws-bg: rgba(249, 252, 255, 0.92);
+  --backdrop-bg: rgba(8, 22, 38, 0.42);
+  --backdrop-drawer: rgba(8, 22, 38, 0.34);
+
+  /* Deep Cyber Cockpit anchor card */
+  --ink-bg: #0a1628;
+  --ink-fg: #f0f9ff;
+  --ink-muted: #9bd3ec;
+  --ink-border: rgba(34, 211, 238, 0.5);
+  --ink-chip-bg: rgba(34, 211, 238, 0.12);
+  --ink-chip-bg-strong: rgba(34, 211, 238, 0.2);
+
+  /* High-contrast deep carbon-navy ink */
+  --fg: #0b1626;
+  --fg-2: #243b53;
+  --muted: #4a6580;
+  --meta: #627d98;
+
+  /* Precision technical cyan-slate borders */
+  --border-soft: #cde0f0;
+  --border: #aac7df;
+  --border-strong: #0284c7;
+  --divider-fade: rgba(6, 182, 212, 0.24);
+  --hairline-fill: rgba(2, 132, 199, 0.08);
+
+  /* Electric Cyan + Cyber Azure + Plasma Indigo */
+  --cyber-cyan: #06b6d4;
+  --cyber-cyan-bright: #22d3ee;
+  --cyber-violet: #4f46e5;
+  --cyber-dot: rgba(6, 182, 212, 0.19);
+  --cyber-wash: rgba(6, 182, 212, 0.06);
+  --cyber-glow: 0 0 0 1px rgba(6, 182, 212, 0.42), 0 8px 22px rgba(6, 182, 212, 0.14);
+  --cyber-accent-grad: linear-gradient(135deg, #0284c7 0%, #06b6d4 100%);
+  --cyber-accent-grad-hover: linear-gradient(135deg, #0369a1 0%, #0e7490 100%);
+  --cyber-accent-glow: 0 0 12px rgba(6, 182, 212, 0.34);
+  --cyber-ink-grad: linear-gradient(160deg, #0c1d36 0%, #071120 100%);
+  --cyber-scanline: rgba(34, 211, 238, 0.035);
+
+  --accent: #0284c7;
+  --accent-on: #ffffff;
+  --accent-hover: #0369a1;
+  --accent-active: #075985;
+  --accent-soft: rgba(6, 182, 212, 0.13);
+  --accent-bg: rgba(6, 182, 212, 0.085);
+  --accent-border: rgba(6, 182, 212, 0.45);
+  --gold: #22d3ee;
+  --gold-on: #061321;
+  --gold-soft: #67e8f9;
+  --gold-glow: rgba(34, 211, 238, 0.48);
+
+  --btn-primary-bg: #0284c7;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover: #0369a1;
+  --btn-ghost-hover: rgba(6, 182, 212, 0.08);
+
+  /* Matrix-Lab Semantic Signals */
+  --success: #059669;
+  --success-text: #047857;
+  --success-soft: rgba(5, 150, 105, 0.13);
+  --success-tint: rgba(5, 150, 105, 0.07);
+  --success-border: rgba(5, 150, 105, 0.35);
+
+  --warn: #d97706;
+  --warn-text: #b45309;
+  --warn-soft: rgba(217, 119, 6, 0.13);
+  --warn-border: rgba(217, 119, 6, 0.34);
+
+  --danger: #e11d48;
+  --danger-text: #be123c;
+  --danger-soft: rgba(225, 29, 72, 0.12);
+  --danger-tint: rgba(225, 29, 72, 0.06);
+  --danger-border: rgba(225, 29, 72, 0.34);
+  --danger-border-strong: rgba(225, 29, 72, 0.54);
+
+  /* Technical Geometric Display + Monospace Telemetry */
+  --font-display: 'Space Grotesk', 'Inter', 'HarmonyOS Sans SC', 'PingFang SC',
+    -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Crisp HUD micro-bevel corners */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 4px;
+
+  --elev-card: 0 2px 10px rgba(14, 116, 144, 0.06), 0 1px 2px rgba(11, 22, 38, 0.04);
+  --elev-hover: var(--cyber-glow);
+  --elev-raised: 0 16px 40px rgba(11, 22, 38, 0.18), 0 0 0 1px rgba(6, 182, 212, 0.25);
+  --elev-ink: 0 12px 32px rgba(10, 22, 40, 0.28), 0 0 0 1px rgba(34, 211, 238, 0.4);
+  --elev-soft-xs: 0 1px 3px rgba(14, 116, 144, 0.08);
+  --elev-soft-sm: 0 2px 8px rgba(14, 116, 144, 0.1);
+  --sheet-shadow: 0 8px 28px rgba(14, 116, 144, 0.1);
+  --drawer-shadow: -12px 0 38px rgba(11, 22, 38, 0.2);
+  --focus-ring: 0 0 0 3px rgba(6, 182, 212, 0.26);
+
+  --chart-1: #0284c7;
+  --chart-2: #059669;
+  --chart-3: #4f46e5;
+  --chart-4: #d97706;
+  --chart-5: #e11d48;
+  --chart-accent: #06b6d4;
+  --chart-ink: #0b1626;
+  --chart-track: #d9e7f3;
+  --chart-grid: rgba(2, 132, 199, 0.1);
+}
+
+/* Deep Cyber HUD Companion ([data-ui-style="cyber"][data-theme="dark"]) */
+html[data-ui-style='cyber'][data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #070e18;
+  --paper-2: #0c1727;
+  --page-sheet: #0e1a2b;
+  --bg: #0e1a2b;
+  --surface: #070e18;
+  --surface-subtle: #0a1423;
+  --hover: #14253d;
+  --topbar-bg: rgba(10, 20, 35, 0.9);
+  --topbar-ws-bg: rgba(10, 20, 35, 0.92);
+
+  --ink-bg: #040911;
+  --ink-fg: #e0f7ff;
+  --ink-muted: #7aa4c4;
+  --ink-border: rgba(34, 211, 238, 0.58);
+
+  --fg: #e2f1ff;
+  --fg-2: #a5c4df;
+  --muted: #7092b0;
+  --meta: #5a7b99;
+
+  --border-soft: rgba(34, 211, 238, 0.18);
+  --border: rgba(34, 211, 238, 0.34);
+  --border-strong: #22d3ee;
+
+  --cyber-cyan: #22d3ee;
+  --cyber-cyan-bright: #67e8f9;
+  --cyber-dot: rgba(34, 211, 238, 0.14);
+  --cyber-glow: 0 0 0 1px rgba(34, 211, 238, 0.55), 0 0 22px rgba(6, 182, 212, 0.24);
+
+  --accent: #22d3ee;
+  --accent-on: #04111d;
+  --accent-hover: #67e8f9;
+  --accent-active: #06b6d4;
+  --accent-soft: rgba(34, 211, 238, 0.16);
+  --accent-bg: rgba(34, 211, 238, 0.1);
+  --accent-border: rgba(34, 211, 238, 0.45);
+  --gold: #22d3ee;
+  --gold-on: #04111d;
+
+  --btn-primary-bg: #22d3ee;
+  --btn-primary-fg: #04111d;
+  --btn-primary-hover: #67e8f9;
+
+  --elev-card: 0 4px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(34, 211, 238, 0.14);
+  --chart-track: #112238;
+}
+
+/* Optical Dot-Matrix Telemetry Canvas */
+html[data-ui-style='cyber'] body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(var(--cyber-dot) 1.1px, transparent 1.1px),
+    linear-gradient(180deg, var(--cyber-wash) 0%, transparent 260px);
+  background-size: 20px 20px, 100% 100%;
+}
+
+/* Precision Console Sidebar & Topbar */
+html[data-ui-style='cyber'] .sidebar {
+  background: var(--page-sheet);
+  border-right: 1px solid var(--border);
+  box-shadow: 1px 0 0 var(--divider-fade);
+}
+
+html[data-ui-style='cyber'] .brand-mark,
+html[data-ui-style='cyber'] .brand-badge {
+  border-radius: 5px;
+  background: var(--cyber-accent-grad);
+  color: var(--accent-on);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--cyber-accent-glow);
+}
+
+html[data-ui-style='cyber'] .nav-item {
+  border-radius: 5px;
+  border: 1px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+html[data-ui-style='cyber'] .nav-item:hover {
+  background: var(--surface-subtle);
+  border-color: var(--border-soft);
+  color: var(--accent);
+}
+
+html[data-ui-style='cyber'] .nav-item.active {
+  background: linear-gradient(90deg, var(--accent-soft) 0%, var(--accent-bg) 100%);
+  color: var(--accent);
+  border-color: var(--accent-border);
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 var(--cyber-cyan);
+}
+
+html[data-ui-style='cyber'] .nav-item.active::before {
+  background: var(--cyber-cyan);
+  width: 3px;
+  border-radius: 0;
+  box-shadow: 0 0 8px var(--cyber-cyan);
+}
+
+html[data-ui-style='cyber'] .mobile-topbar,
+html[data-ui-style='cyber'] .ws-topbar,
+html[data-ui-style='cyber'] .p1-status-topbar {
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 var(--divider-fade);
+}
+
+/* Telemetry Typography */
+html[data-ui-style='cyber'] .page-title {
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+html[data-ui-style='cyber'] .stat-label,
+html[data-ui-style='cyber'] .ws-ink-label,
+html[data-ui-style='cyber'] .ws-cockpit-mix-title,
+html[data-ui-style='cyber'] .sidebar-section-label,
+html[data-ui-style='cyber'] .uwp-filter-label,
+html[data-ui-style='cyber'] th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--meta);
+}
+
+html[data-ui-style='cyber'] .stat-value,
+html[data-ui-style='cyber'] .uwp-plan-price,
+html[data-ui-style='cyber'] .uwp-topup-price,
+html[data-ui-style='cyber'] .ws-pulse-val,
+html[data-ui-style='cyber'] .ws-cockpit-payg-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* HUD Panel Cards with Cyan Telemetry Header Hairline */
+html[data-ui-style='cyber'] .card,
+html[data-ui-style='cyber'] .stat-card,
+html[data-ui-style='cyber'] .ws-ink-card,
+html[data-ui-style='cyber'] .uwp-billing-kpi,
+html[data-ui-style='cyber'] .uwp-dualtrack-strip,
+html[data-ui-style='cyber'] .uwp-plan-card,
+html[data-ui-style='cyber'] .uwp-topup-section,
+html[data-ui-style='cyber'] .p1-savings-card,
+html[data-ui-style='cyber'] .p1-quickstart-card,
+html[data-ui-style='cyber'] .p1-checklist-card,
+html[data-ui-style='cyber'] .p1-status-hero,
+html[data-ui-style='cyber'] .p1-status-sheet,
+html[data-ui-style='cyber'] .org-hero-card,
+html[data-ui-style='cyber'] .login-card,
+html[data-ui-style='cyber'] .modal-panel,
+html[data-ui-style='cyber'] .sheet-panel,
+html[data-ui-style='cyber'] .cmdk-panel,
+html[data-ui-style='cyber'] .cmd-palette-panel {
+  background: var(--page-sheet);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-card);
+}
+
+html[data-ui-style='cyber'] .ws-ink-card {
+  color: var(--fg);
+}
+
+html[data-ui-style='cyber'] .ws-ink-card,
+html[data-ui-style='cyber'] .uwp-billing-kpi,
+html[data-ui-style='cyber'] .uwp-plan-card,
+html[data-ui-style='cyber'] .modal-panel,
+html[data-ui-style='cyber'] .org-hero-card {
+  border-top: 2px solid var(--cyber-cyan);
+}
+
+html[data-ui-style='cyber'] .uwp-plan-card:hover,
+html[data-ui-style='cyber'] .uwp-topup-card:hover,
+html[data-ui-style='cyber'] .ui-style-card:hover {
+  border-color: var(--cyber-cyan);
+  box-shadow: var(--cyber-glow);
+}
+
+/* Cyber Cockpit Featured Plan & Ink Anchor Card */
+html[data-ui-style='cyber'] .uwp-plan-card.is-featured,
+html[data-ui-style='cyber'] .ink-card {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      var(--cyber-scanline) 0px,
+      var(--cyber-scanline) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    var(--cyber-ink-grad);
+  color: var(--ink-fg);
+  border: 1px solid var(--cyber-cyan);
+  border-top: 2px solid var(--cyber-cyan-bright);
+  box-shadow: var(--elev-ink);
+}
+
+html[data-ui-style='cyber'] .ink-card .stat-label,
+html[data-ui-style='cyber'] .ink-card .stat-meta {
+  color: var(--ink-muted);
+}
+
+html[data-ui-style='cyber'] .ws-ink-card::before,
+html[data-ui-style='cyber'] .ws-ink-card::after {
+  display: none;
+}
+
+html[data-ui-style='cyber'] .uwp-plan-card.is-featured .uwp-plan-leverage {
+  background: var(--ink-chip-bg);
+  border-left-color: var(--gold);
+  color: var(--ink-fg);
+}
+
+/* Topup Packs & Sub-surfaces */
+html[data-ui-style='cyber'] .uwp-topup-card,
+html[data-ui-style='cyber'] .ws-cockpit-track,
+html[data-ui-style='cyber'] .ws-pulse-cell,
+html[data-ui-style='cyber'] .p1-savings-block {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+}
+
+html[data-ui-style='cyber'] .ws-cockpit-track.is-plan {
+  border-left: 3px solid var(--success);
+}
+
+html[data-ui-style='cyber'] .ws-cockpit-track.is-payg {
+  border-left: 3px solid var(--cyber-cyan);
+}
+
+html[data-ui-style='cyber'] .uwp-topup-card.has-bonus {
+  background: linear-gradient(160deg, var(--accent-soft) 0%, var(--page-sheet) 70%);
+  border-color: var(--cyber-cyan);
+}
+
+html[data-ui-style='cyber'] .uwp-plan-leverage {
+  background: linear-gradient(90deg, var(--accent-bg) 0%, transparent 100%);
+  border-left: 2.5px solid var(--cyber-cyan);
+  border-radius: 4px;
+}
+
+/* Cyber HUD Buttons */
+html[data-ui-style='cyber'] .btn,
+html[data-ui-style='cyber'] .theme-toggle-btn,
+html[data-ui-style='cyber'] .ws-ink-btn {
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: border-color 140ms ease, box-shadow 140ms ease, background 140ms ease, transform 100ms ease;
+}
+
+html[data-ui-style='cyber'] .btn-primary {
+  background: var(--cyber-accent-grad);
+  color: var(--btn-primary-fg);
+  border: 1px solid var(--cyber-cyan);
+  box-shadow: var(--cyber-accent-glow);
+}
+
+html[data-ui-style='cyber'] .btn-primary:hover:not(:disabled) {
+  background: var(--cyber-accent-grad-hover);
+  box-shadow: var(--cyber-glow);
+}
+
+html[data-ui-style='cyber'] .btn-secondary,
+html[data-ui-style='cyber'] .theme-toggle-btn {
+  background: var(--page-sheet);
+  border: 1px solid var(--border);
+  color: var(--fg);
+}
+
+html[data-ui-style='cyber'] .btn-secondary:hover:not(:disabled),
+html[data-ui-style='cyber'] .theme-toggle-btn:hover {
+  border-color: var(--cyber-cyan);
+  color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+html[data-ui-style='cyber'] .btn-primary::after,
+html[data-ui-style='cyber'] .btn-accent::after {
+  display: none;
+}
+
+/* Pills, Filter Chips, Segmented Controls & LED Gauges */
+html[data-ui-style='cyber'] .pill,
+html[data-ui-style='cyber'] .uwp-filter-chip,
+html[data-ui-style='cyber'] .uwp-topup-badge,
+html[data-ui-style='cyber'] .uwp-count-pill {
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+html[data-ui-style='cyber'] .uwp-filter-chip.is-active {
+  background: var(--accent);
+  border-color: var(--cyber-cyan);
+  color: var(--accent-on);
+  box-shadow: var(--cyber-accent-glow);
+}
+
+html[data-ui-style='cyber'] .uwp-billing-subnav,
+html[data-ui-style='cyber'] .segmented {
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+html[data-ui-style='cyber'] .uwp-billing-subnav-btn,
+html[data-ui-style='cyber'] .segmented button {
+  font-family: var(--font-mono);
+  border-radius: 4px;
+}
+
+html[data-ui-style='cyber'] .uwp-billing-subnav-btn.is-active,
+html[data-ui-style='cyber'] .segmented button.active {
+  background: var(--page-sheet);
+  color: var(--accent);
+  border-color: var(--cyber-cyan);
+  box-shadow: 0 0 8px var(--accent-soft);
+}
+
+/* 20-Segment LED Gauge Cyber Cyan/Emerald Glow */
+html[data-ui-style='cyber'] .ws-swiss-led-cell {
+  border-color: var(--border-soft);
+  border-radius: 2px;
+}
+
+html[data-ui-style='cyber'] .ws-swiss-led-cell.is-lit.is-normal {
+  background: var(--cyber-cyan);
+  border-color: var(--accent);
+  box-shadow: 0 0 6px var(--accent-border);
+}
+
+/* Inputs, Tables & Toggles */
+html[data-ui-style='cyber'] input:not([type='checkbox']):not([type='radio']):not([type='color']),
+html[data-ui-style='cyber'] select,
+html[data-ui-style='cyber'] textarea {
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  background: var(--page-sheet);
+  font-family: var(--font-body);
+}
+
+html[data-ui-style='cyber'] input:not([type='checkbox']):not([type='radio']):not([type='color']):focus,
+html[data-ui-style='cyber'] select:focus,
+html[data-ui-style='cyber'] textarea:focus {
+  border-color: var(--cyber-cyan);
+  box-shadow: var(--focus-ring);
+}
+
+html[data-ui-style='cyber'] .table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+html[data-ui-style='cyber'] table thead th {
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+}
+
+html[data-ui-style='cyber'] .toggle {
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+html[data-ui-style='cyber'] .toggle.on {
+  background: var(--cyber-accent-grad);
+  border-color: var(--cyber-cyan);
+}
+
+html[data-ui-style='cyber'] .toggle-knob {
+  border-radius: 3px;
+}
+
+html[data-ui-style='cyber'] .uwp-icon-chip,
+html[data-ui-style='cyber'] .uwp-billing-kpi-icon {
+  border-radius: 5px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+html[data-ui-style='cyber'] .modal-header,
+html[data-ui-style='cyber'] .modal-footer,
+html[data-ui-style='cyber'] .sheet-header,
+html[data-ui-style='cyber'] .sheet-footer {
+  background: var(--surface-subtle);
+  border-color: var(--border-soft);
+}

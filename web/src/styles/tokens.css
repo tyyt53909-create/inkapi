@@ -1,0 +1,299 @@
+:root,
+html[data-theme='light'] {
+  color-scheme: light;
+
+  /* Warm paper surface hierarchy (100% Warm Paper Book Studio light DNA) */
+  --paper: #faf8f4;
+  --paper-2: #f4efe6;
+  --page-sheet: #fffdf9;
+  --bg: #fffefc;
+  --surface: #faf8f4;
+  --surface-subtle: #f7f2e8;
+  --hover: #f2ece1;
+  --topbar-bg: rgba(250, 248, 244, 0.88);
+  --topbar-ws-bg: rgba(250, 248, 244, 0.9);
+  --backdrop-bg: rgba(38, 36, 33, 0.36);
+  --backdrop-drawer: rgba(38, 36, 33, 0.3);
+
+  /* Warm charcoal anchor card */
+  --ink-bg: #262523;
+  --ink-fg: #f5efe4;
+  --ink-muted: #b8b0a3;
+  --ink-border: rgba(242, 196, 90, 0.16);
+  --ink-chip-bg: rgba(255, 255, 255, 0.06);
+  --ink-chip-bg-strong: rgba(255, 255, 255, 0.12);
+
+  /* Primary & interactive control colors */
+  --btn-primary-bg: #262523;
+  --btn-primary-fg: #f5efe4;
+  --btn-primary-hover: #3a352e;
+  --btn-primary-sheen: rgba(255, 255, 255, 0.2);
+  --btn-ghost-hover: rgba(38, 36, 33, 0.05);
+  --btn-danger-fg: #fffaf4;
+  --btn-danger-hover: #923a32;
+  --toggle-knob: #ffffff;
+  --toggle-knob-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+  --brand-mark-shadow: inset 0 0 0 1px rgba(242, 196, 90, 0.3),
+    0 4px 10px rgba(38, 36, 33, 0.14);
+
+  /* Warm ink text scale */
+  --fg: #262421;
+  --fg-2: #57534c;
+  --muted: #6e685f;
+  --meta: #7a7267;
+
+  /* Warm paper borders */
+  --border-soft: #e7e1d6;
+  --border: #d8d0c1;
+  --border-strong: #c4b9a7;
+  --divider-fade: rgba(231, 225, 214, 0.35);
+  --hairline-fill: rgba(38, 36, 33, 0.055);
+  --book-spine-highlight: rgba(255, 255, 255, 0.5);
+
+  /* Single signal accent: warm bronze + paper gold */
+  --accent: #8a682d;
+  --accent-on: #fffdf9;
+  --accent-hover: #9b7736;
+  --accent-active: #755820;
+  --accent-soft: rgba(184, 140, 46, 0.12);
+  --accent-bg: rgba(248, 236, 208, 0.58);
+  --accent-border: rgba(184, 140, 46, 0.42);
+  --gold: #f2c45a;
+  --gold-on: #1b1814;
+  --gold-soft: #f7df94;
+  --gold-glow: rgba(242, 196, 90, 0.52);
+
+  /* Semantic status dots & pills (muted Morandi tones) */
+  --success: #4f7a58;
+  --success-text: #3f6548;
+  --success-soft: rgba(79, 122, 88, 0.12);
+  --success-tint: rgba(79, 122, 88, 0.06);
+  --success-border: rgba(79, 122, 88, 0.28);
+
+  --warn: #a9762d;
+  --warn-text: #8f6423;
+  --warn-soft: rgba(169, 118, 45, 0.13);
+  --warn-border: rgba(169, 118, 45, 0.26);
+
+  --danger: #a8453c;
+  --danger-text: #923c34;
+  --danger-soft: rgba(168, 69, 60, 0.11);
+  --danger-tint: rgba(168, 69, 60, 0.05);
+  --danger-border: rgba(168, 69, 60, 0.24);
+  --danger-border-strong: rgba(168, 69, 60, 0.42);
+
+  /* Tooltips & floating popovers */
+  --tooltip-bg: rgba(38, 37, 35, 0.94);
+  --tooltip-fg: #f5efe4;
+  --tooltip-muted: rgba(245, 239, 228, 0.72);
+  --tooltip-sub: rgba(245, 239, 228, 0.78);
+  --tooltip-border: rgba(242, 196, 90, 0.16);
+  --tooltip-divider: rgba(245, 239, 228, 0.1);
+  --tooltip-shadow: 0 10px 26px rgba(38, 36, 33, 0.2);
+
+  /* Chart Morandi palette (SVG + HTML semantic tokens) */
+  --chart-1: #8a682d;
+  --chart-2: #262523;
+  --chart-3: #5f7a96;
+  --chart-4: #b85c42;
+  --chart-5: #8f9e85;
+  --chart-6: #d8d0c1;
+  --chart-accent: #8a682d;
+  --chart-ink: #262523;
+  --chart-sky: #5f7a96;
+  --chart-muted: #7a7267;
+  --chart-danger: #a8453c;
+  --chart-success: #4f7a58;
+  --chart-warn: #a9762d;
+  --chart-grid: rgba(38, 36, 33, 0.055);
+  --chart-grid-strong: rgba(38, 36, 33, 0.1);
+  --chart-hover-band: rgba(184, 140, 46, 0.075);
+  --chart-bar-empty: rgba(38, 36, 33, 0.07);
+  --chart-crosshair: rgba(38, 36, 33, 0.22);
+  --chart-track: rgba(38, 36, 33, 0.065);
+  --chart-spark-ink: #e7c26c;
+
+  /* Typography: serif display for editorial headers, warm sans for UI text */
+  --font-display: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', STSong,
+    Georgia, serif;
+  --font-serif: var(--font-display);
+  --font-body: 'Plus Jakarta Sans', 'Inter', 'MiSans', 'HarmonyOS Sans SC',
+    'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  --font-sans: var(--font-body);
+  --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Monaco,
+    Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --radius-book: 4px 12px 12px 4px;
+
+  /* Paper shadows & focus ring */
+  --elev-card: 0 1px 2px rgba(38, 36, 33, 0.035),
+    0 8px 22px rgba(38, 36, 33, 0.03);
+  --elev-hover: 0 14px 30px rgba(38, 36, 33, 0.08);
+  --elev-raised: 0 18px 44px rgba(38, 36, 33, 0.14);
+  --elev-ink: 0 16px 36px rgba(38, 36, 33, 0.16);
+  --elev-soft-sm: 0 1px 3px rgba(38, 36, 33, 0.1);
+  --elev-soft-xs: 0 1px 2px rgba(38, 36, 33, 0.08);
+  --elev-code: 0 8px 20px rgba(38, 36, 33, 0.12);
+  --focus-ring: 0 0 0 3px rgba(242, 196, 90, 0.32);
+  --sheet-shadow: 0 10px 30px rgba(38, 36, 33, 0.045);
+  --drawer-shadow: -14px 0 44px rgba(38, 36, 33, 0.16);
+  --grid-line: rgba(38, 36, 33, 0.026);
+  --book-edge: #ebe3d3;
+  --book-edge-line: rgba(38, 36, 33, 0.12);
+  --book-shadow: rgba(38, 36, 33, 0.08);
+  --card-stack-line: #ddd4c5;
+  --scrollbar-thumb: rgba(38, 36, 33, 0.16);
+  --scrollbar-thumb-hover: rgba(38, 36, 33, 0.28);
+
+  /* Motion system */
+  --ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-book: cubic-bezier(0.19, 1, 0.22, 1);
+  --dur-instant: 140ms;
+  --dur-fast: 240ms;
+}
+
+/* ============================================================================
+   「墨夜暖烛」Warm Paper Dark Mode ([data-theme="dark"])
+   ============================================================================ */
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Warm charcoal paper surfaces */
+  --paper: #171513;
+  --paper-2: #1f1c19;
+  --page-sheet: #25211d;
+  --bg: #25211d;
+  --surface: #171513;
+  --surface-subtle: #1f1c19;
+  --hover: #2d2823;
+  --topbar-bg: rgba(23, 21, 19, 0.88);
+  --topbar-ws-bg: rgba(23, 21, 19, 0.9);
+  --backdrop-bg: rgba(8, 7, 6, 0.64);
+  --backdrop-drawer: rgba(8, 7, 6, 0.56);
+
+  /* Warm obsidian anchor card with subtle warm-gold trim */
+  --ink-bg: #11100e;
+  --ink-fg: #efe9de;
+  --ink-muted: #948b7d;
+  --ink-border: rgba(217, 170, 77, 0.24);
+  --ink-chip-bg: rgba(235, 224, 206, 0.08);
+  --ink-chip-bg-strong: rgba(235, 224, 206, 0.15);
+
+  /* Primary & interactive control colors (warm candle gold CTA) */
+  --btn-primary-bg: #d9aa4d;
+  --btn-primary-fg: #171513;
+  --btn-primary-hover: #e5ba63;
+  --btn-primary-sheen: rgba(255, 250, 240, 0.28);
+  --btn-ghost-hover: rgba(239, 233, 222, 0.07);
+  --btn-danger-fg: #fffaf4;
+  --btn-danger-hover: #ea7b71;
+  --toggle-knob: #efe9de;
+  --toggle-knob-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --brand-mark-shadow: inset 0 0 0 1px rgba(217, 170, 77, 0.34),
+    0 4px 12px rgba(0, 0, 0, 0.42);
+
+  /* Warm parchment text scale */
+  --fg: #efe9de;
+  --fg-2: #bfb6a7;
+  --muted: #948b7d;
+  --meta: #8a8072;
+
+  /* Fine warm-ivory borders */
+  --border-soft: rgba(235, 224, 206, 0.12);
+  --border: rgba(235, 224, 206, 0.17);
+  --border-strong: rgba(235, 224, 206, 0.22);
+  --divider-fade: rgba(235, 224, 206, 0.14);
+  --hairline-fill: rgba(235, 224, 206, 0.08);
+  --book-spine-highlight: rgba(242, 225, 195, 0.12);
+
+  /* Candle-gold accent */
+  --accent: #d9aa4d;
+  --accent-on: #171513;
+  --accent-hover: #e5ba63;
+  --accent-active: #c29339;
+  --accent-soft: rgba(217, 170, 77, 0.16);
+  --accent-bg: rgba(217, 170, 77, 0.13);
+  --accent-border: rgba(217, 170, 77, 0.36);
+  --gold: #e5be67;
+  --gold-on: #171513;
+  --gold-soft: rgba(217, 170, 77, 0.34);
+  --gold-glow: rgba(217, 170, 77, 0.44);
+
+  /* Semantic status tones tuned for high contrast on dark paper */
+  --success: #74b280;
+  --success-text: #8cc998;
+  --success-soft: rgba(116, 178, 128, 0.16);
+  --success-tint: rgba(116, 178, 128, 0.1);
+  --success-border: rgba(116, 178, 128, 0.32);
+
+  --warn: #e0ad58;
+  --warn-text: #eac176;
+  --warn-soft: rgba(224, 173, 88, 0.16);
+  --warn-border: rgba(224, 173, 88, 0.34);
+
+  --danger: #e06c62;
+  --danger-text: #f08e85;
+  --danger-soft: rgba(224, 108, 98, 0.16);
+  --danger-tint: rgba(224, 108, 98, 0.1);
+  --danger-border: rgba(224, 108, 98, 0.34);
+  --danger-border-strong: rgba(224, 108, 98, 0.52);
+
+  /* Tooltips */
+  --tooltip-bg: rgba(17, 16, 14, 0.96);
+  --tooltip-fg: #efe9de;
+  --tooltip-muted: rgba(239, 233, 222, 0.7);
+  --tooltip-sub: rgba(239, 233, 222, 0.8);
+  --tooltip-border: rgba(217, 170, 77, 0.24);
+  --tooltip-divider: rgba(235, 224, 206, 0.12);
+  --tooltip-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+
+  /* Dark-mode Morandi chart palette (legible & calm against #25211d) */
+  --chart-1: #d9aa4d;
+  --chart-2: #ded6c8;
+  --chart-3: #83a2c2;
+  --chart-4: #d77c63;
+  --chart-5: #9fb893;
+  --chart-6: #6f6659;
+  --chart-accent: #d9aa4d;
+  --chart-ink: #ded6c8;
+  --chart-sky: #83a2c2;
+  --chart-muted: #948b7d;
+  --chart-danger: #e06c62;
+  --chart-success: #74b280;
+  --chart-warn: #e0ad58;
+  --chart-grid: rgba(235, 224, 206, 0.075);
+  --chart-grid-strong: rgba(235, 224, 206, 0.15);
+  --chart-hover-band: rgba(217, 170, 77, 0.12);
+  --chart-bar-empty: rgba(235, 224, 206, 0.1);
+  --chart-crosshair: rgba(239, 233, 222, 0.28);
+  --chart-track: rgba(235, 224, 206, 0.1);
+  --chart-spark-ink: #e5be67;
+
+  /* Dark elevation & subtle warm graph paper grid */
+  --elev-card: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.22);
+  --elev-hover: 0 14px 32px rgba(0, 0, 0, 0.38);
+  --elev-raised: 0 22px 54px rgba(0, 0, 0, 0.56);
+  --elev-ink: 0 18px 40px rgba(0, 0, 0, 0.48);
+  --elev-soft-sm: 0 1px 3px rgba(0, 0, 0, 0.34);
+  --elev-soft-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --elev-code: 0 10px 26px rgba(0, 0, 0, 0.42);
+  --focus-ring: 0 0 0 3px rgba(217, 170, 77, 0.32);
+  --sheet-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+  --drawer-shadow: -16px 0 48px rgba(0, 0, 0, 0.56);
+  --grid-line: rgba(242, 225, 195, 0.032);
+  --book-edge: #302b25;
+  --book-edge-line: rgba(235, 224, 206, 0.14);
+  --book-shadow: rgba(0, 0, 0, 0.36);
+  --card-stack-line: rgba(235, 224, 206, 0.14);
+  --scrollbar-thumb: rgba(235, 224, 206, 0.18);
+  --scrollbar-thumb-hover: rgba(235, 224, 206, 0.32);
+}

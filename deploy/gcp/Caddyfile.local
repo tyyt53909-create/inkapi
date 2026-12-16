@@ -1,0 +1,31 @@
+{
+	auto_https off
+}
+
+:8080 {
+	request_body {
+		max_size 50MB
+	}
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Identical SSE streaming-safe proxy settings for local Docker Compose smoke tests
+	reverse_proxy flash-studio:3456 {
+		flush_interval -1
+		header_up X-Real-IP {remote_host}
+		transport http {
+			read_timeout 15m
+			write_timeout 15m
+			response_header_timeout 5m
+		}
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

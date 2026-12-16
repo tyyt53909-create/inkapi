@@ -1,0 +1,54 @@
+services:
+  flash-studio:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: flash-studio-local
+    restart: unless-stopped
+    # Port 3456 stays internal-only; smoke traffic enters exclusively through Caddy.
+    expose:
+      - "3456"
+    environment:
+      - NODE_ENV=production
+      - HOST=0.0.0.0
+      - PORT=3456
+      - DATA_DIR=/app/data
+      - TRUST_PROXY=true
+      - MAX_BODY_MB=50
+      - FLASH_STUDIO_ADMIN_PASSWORD=${FLASH_STUDIO_ADMIN_PASSWORD:-local-smoke-pass-123}
+      - FLASH_STUDIO_SECRET=${FLASH_STUDIO_SECRET:-0123456789abcdef0123456789abcdef}
+    volumes:
+      - flash_local_data:/app/data
+    networks:
+      - flash_local_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: flash-studio-local-caddy
+    restart: unless-stopped
+    depends_on:
+      flash-studio:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LOCAL_CADDY_PORT:-18080}:8080"
+    volumes:
+      - ./Caddyfile.local:/etc/caddy/Caddyfile:ro
+    networks:
+      - flash_local_net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+networks:
+  flash_local_net:
+    driver: bridge
+
+volumes:
+  flash_local_data:

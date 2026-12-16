@@ -1,0 +1,18 @@
+Flash Studio
+Copyright 2026 Flash Studio Contributors
+
+This product includes Open-Core software developed by the Flash Studio
+Contributors:
+
+- Core AI model gateway, dual-protocol streaming translators, prefix-cache
+  sticky router, self-hosted inference telemetry, subscription shield,
+  single-organization wallets/keys, deployment scripts, and landing page are
+  licensed under the Apache License, Version 2.0 (see `LICENSE`).
+- Multi-merchant marketplace, 1-3 hop resale clearing, merchant deposit & T+7
+  escrow, 4D reputation, and Mystery Shopper verification/arbitration modules
+  enumerated in `LICENSE.FSL` are licensed under the Functional Source License,
+  Version 1.1, Apache-2.0 Future License (`FSL-1.1-Apache-2.0`).
+
+Neither `LICENSE` nor `LICENSE.FSL` grants permission to use the "Flash Studio"
+name, bolt logo, or official domain names in commercial third-party offerings;
+see `TRADEMARK.md` for trademark and brand usage guidelines.

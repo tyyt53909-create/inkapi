@@ -1,0 +1,122 @@
+# Functional Source License, Version 1.1, Apache-2.0 Future License
+
+## Abbreviation
+
+FSL-1.1-Apache-2.0
+
+## Notice
+
+Copyright (c) 2026 Flash Studio Contributors
+
+## Terms and Conditions
+
+### Licensor ("We")
+
+The party offering the Software under these Terms and Conditions.
+
+### The Software
+
+The "Software" is each version of the software that we make available under
+these Terms and Conditions, as indicated by our inclusion of these Terms and
+Conditions with the Software.
+
+### License Grant
+
+Subject to your compliance with this License Grant and the Patents,
+Redistribution and Trademark clauses below, we hereby grant you the right to
+use, copy, modify, create derivative works, publicly perform, publicly display
+and redistribute the Software for any Permitted Purpose identified below.
+
+### Permitted Purpose
+
+A Permitted Purpose is any purpose other than a Competing Use. A Competing Use
+means making the Software available to others in a commercial product or
+service that:
+
+1. substitutes for the Software;
+2. substitutes for any other product or service we offer using the Software
+   that exists as of the date we make the Software available; or
+3. offers the same or substantially similar functionality as the Software.
+
+Permitted Purposes specifically include using the Software:
+
+1. for your internal use and access;
+2. for non-commercial education;
+3. for non-commercial research; and
+4. in connection with professional services that you provide to a licensee
+   using the Software in accordance with these Terms and Conditions.
+
+### Grant of Future License
+
+We hereby irrevocably grant you an additional license to use the Software under
+the Apache License, Version 2.0 that is effective on the second anniversary of
+the date we make the Software available. On or after that date, you may use the
+Software under the Apache License, Version 2.0, in which case the following
+will apply:
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this file except in compliance with the License. You may obtain a copy of the
+License at
+
+http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software distributed
+under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+CONDITIONS OF ANY KIND, either express or implied. See the License for the
+specific language governing permissions and limitations under the License.
+
+### Patents
+
+To the extent that patent claims are licensed under the Apache License, Version
+2.0, such patent claims are similarly licensed under these Terms and Conditions
+for any Permitted Purpose.
+
+### Redistribution
+
+Any redistribution of the Software must retain this text and these Terms and
+Conditions. If you modify the Software, you must retain notices indicating that
+you have modified the Software.
+
+### Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+### Trademarks
+
+This License does not grant you any right to use the trademarks, service marks,
+logos, or domain names of the Licensor.
+
+---
+
+## Covered Marketplace Modules Manifest (`FSL-1.1-Apache-2.0` / SPDX: `FSL-1.1-ALv2`)
+
+This `FSL-1.1-Apache-2.0` license applies **exclusively** to the following multi-merchant marketplace, resale clearing, deposit/T+7 escrow, reputation, and Mystery Shopper arbitration modules in this repository:
+
+- `server/db/merchant-portal-repo.ts` and `server/db/merchant-portal/*`
+- `server/routes/merchant-portal.ts` and `server/routes/merchant-portal/*`
+- `server/routes/merchants.ts`
+- `server/routes/complaints.ts`
+- `server/routes/verification.ts`
+- `server/core/resale-chain.ts` and `server/core/router/visibility-resale.ts`
+- `server/core/settlement-worker.ts`
+- `server/core/mystery-shopper.ts`
+- `server/core/reputation.ts`
+- `server/core/marketplace-alerts.ts`
+- Multi-merchant marketplace & T+7 clearing reconciliation portions of `server/core/reconciliation-export.ts`, `server/routes/stage6-ops.ts` (merchant marketplace endpoints), and `web/src/components/ReconciliationExportModal.tsx`
+- `web/src/components/MerchantWorkspace.tsx` and `web/src/components/merchant-workspace/*`
+- `web/src/components/ChannelAccessModal.tsx`
+- `web/src/pages/VerificationPage.tsx`
+- `web/src/pages/accounts/MerchantsSection.tsx`
+
+Future modular splits or extracted sub-modules under `server/*merchant*` and `web/src/*Merchant*` follow the same `FSL-1.1-Apache-2.0` scope. By contrast, `server/core/batch-channels.ts`, `web/src/components/BatchChannelModal.tsx`, and the single-organization/operator core gateway batch endpoints remain licensed under `Apache-2.0` (see `LICENSE`).
+
+### Summary of Practical Boundaries (Informational Only)
+
+1. **100% Free for Non-Competing Internal Use, Research & Testing**: Any engineering team, enterprise, researcher, or individual may freely deploy, audit, test, and modify the full stack (including all modules above) for internal team/company access, non-commercial education, and security/ledger verification without paying fees.
+2. **Competing Commercial Marketplace Prohibited Without Commercial License**: Operating a commercial competing multi-merchant AI compute marketplace or paid hosted API relay/resale service for third parties using the covered modules above is a Competing Use and requires a separate commercial license from `Flash Studio Contributors`.
+3. **2-Year Rolling Conversion to `Apache-2.0`**: Each published release of the covered modules automatically and irrevocably converts to the permissive `Apache-2.0` license on the second anniversary of that release's publication date. All other files in this repository are already licensed under `Apache-2.0` from day one (see `LICENSE`).

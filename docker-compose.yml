@@ -1,0 +1,16 @@
+services:
+  flash-studio:
+    build: .
+    container_name: flash-studio
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3456}:3456"
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3456
+      - DATA_DIR=/app/data
+      - FLASH_STUDIO_ADMIN_PASSWORD=${FLASH_STUDIO_ADMIN_PASSWORD:-}
+      - FLASH_STUDIO_SECRET=${FLASH_STUDIO_SECRET:-}
+      - MAX_BODY_MB=${MAX_BODY_MB:-50}
+    volumes:
+      - ./data:/app/data

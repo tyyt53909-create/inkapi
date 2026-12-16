@@ -1,0 +1,17 @@
+node_modules
+web/node_modules
+dist
+data
+backups
+deploy/gcp/config.env
+.env
+.env.*
+!.env.example
+.git
+.DS_Store
+tests
+docs
+*.db
+*.db-wal
+*.db-shm
+*.secret

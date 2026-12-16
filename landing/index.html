@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flash Studio — 开源 AI 模型聚合网关</title>
+  <meta name="description" content="把订阅转发、自部署模型与官方 API 汇成一个 OpenAI / Anthropic / Gemini 兼容入口。单进程 + SQLite，一条命令跑起来。" />
+  <meta property="og:title" content="Flash Studio — 开源 AI 模型聚合网关" />
+  <meta property="og:description" content="订阅、自部署、官方 API，汇成一条稳的墨线。" />
+  <meta property="og:image" content="./assets/img/og-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#faf8f4" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <link rel="stylesheet" href="./assets/vendor/lenis.css" />
+  <link rel="stylesheet" href="./assets/css/landing.css" />
+  <script src="./assets/js/lang-init.js"></script>
+</head>
+<body>
+  <div class="paper-grid" aria-hidden="true"></div>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="scroll-line" aria-hidden="true"><span id="scrollLine"></span></div>
+
+  <!-- ============ Nav ============ -->
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Flash Studio">
+        <span class="brand-seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2.5 5 13h6l-1 8.5L19 11h-6z" /></svg>
+        </span>
+        <span class="brand-name">Flash Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#sources"><span class="zh">三种算力</span><span class="en">Sources</span></a>
+        <a href="#guard"><span class="zh">它替你盯着</span><span class="en">What it guards</span></a>
+        <a href="#portals"><span class="zh">工作台</span><span class="en">Workspaces</span></a>
+        <a href="#deploy"><span class="zh">部署</span><span class="en">Deploy</span></a>
+      </nav>
+      <div class="nav-actions">
+        <button class="lang-toggle" type="button" id="langToggle" aria-label="切换语言 / Switch language">
+          <span data-l="zh">中</span><span class="lang-slash">/</span><span data-l="en">EN</span>
+        </button>
+        <a class="btn btn-ink btn-sm magnetic" href="https://github.com/tyyt53909-create/flash-studio" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" /></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-art" aria-hidden="true">
+        <img src="./assets/img/hero-topography.jpg" alt="" class="hero-art-img" />
+      </div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-in">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="zh">开源 · Apache-2.0 底座 · 单进程 + SQLite</span>
+            <span class="en">Open source · Apache-2.0 core · one process + SQLite</span>
+          </p>
+          <h1 class="hero-title">
+            <span class="zh"><span class="line"><span class="split">把散落的算力，</span></span><span class="line"><span class="split">汇成</span><span class="ink-word"><span class="split">一条墨线</span><svg class="brush" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 60 10, 120 26, 180 15 S 270 12, 296 18" /></svg></span><span class="split">。</span></span></span>
+            <span class="en"><span class="line"><span class="split">Scattered compute,</span></span><span class="line"><span class="split">one steady</span> <span class="ink-word"><span class="split">ink line.</span><svg class="brush" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 20 C 60 10, 120 26, 180 15 S 270 12, 296 18" /></svg></span></span></span>
+          </h1>
+          <p class="hero-sub hero-in">
+            <span class="zh">订阅转发、自部署模型、官方 API —— 统一成一个 OpenAI / Anthropic / Gemini 兼容入口。自动保住缓存、撞限流秒切、每一分钱都记得清。</span>
+            <span class="en">Subscriptions, self-hosted models and official APIs behind one OpenAI / Anthropic / Gemini compatible endpoint. Cache kept warm, rate limits dodged in milliseconds, every cent on the ledger.</span>
+          </p>
+          <div class="hero-cta hero-in">
+            <a class="btn btn-ink magnetic" href="#deploy">
+              <span class="zh">30 秒部署</span><span class="en">Deploy in 30s</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a class="btn btn-paper magnetic" href="https://github.com/tyyt53909-create/flash-studio" target="_blank" rel="noopener">
+              <span class="zh">查看源码</span><span class="en">View source</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Signature: ink routing diagram -->
+        <figure class="router hero-in" id="router" aria-label="请求经 Flash Studio 路由到多个上游的示意动画">
+          <svg class="router-svg" viewBox="0 0 640 520" role="img">
+            <defs>
+              <filter id="inkEdge" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n" />
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" />
+              </filter>
+              <radialGradient id="dropGrad" cx="40%" cy="35%" r="70%">
+                <stop offset="0%" stop-color="#4a4540" />
+                <stop offset="100%" stop-color="#1d1b19" />
+              </radialGradient>
+            </defs>
+            <g class="lanes" filter="url(#inkEdge)">
+              <!-- client → core -->
+              <path id="c0" class="lane lane-in" d="M118 92 C 210 92, 230 250, 300 260" />
+              <path id="c1" class="lane lane-in" d="M118 198 C 200 198, 240 255, 300 260" />
+              <path id="c2" class="lane lane-in" d="M118 322 C 200 322, 240 265, 300 260" />
+              <path id="c3" class="lane lane-in" d="M118 428 C 210 428, 230 270, 300 260" />
+              <!-- core → upstream -->
+              <path id="u0" class="lane lane-out" d="M340 260 C 410 250, 430 78, 512 78" />
+              <path id="u1" class="lane lane-out" d="M340 260 C 420 255, 440 170, 512 170" />
+              <path id="u2" class="lane lane-out" d="M340 260 C 430 260, 450 262, 512 262" />
+              <path id="u3" class="lane lane-out" d="M340 260 C 420 265, 440 354, 512 354" />
+              <path id="u4" class="lane lane-out" d="M340 260 C 410 270, 430 446, 512 446" />
+            </g>
+            <g class="drops" id="drops"></g>
+
+            <!-- clients -->
+            <g class="nodes nodes-client">
+              <g class="node" transform="translate(20 76)"><rect width="98" height="32" rx="7" /><text x="49" y="21">Claude Code</text></g>
+              <g class="node" transform="translate(20 182)"><rect width="98" height="32" rx="7" /><text x="49" y="21">Codex CLI</text></g>
+              <g class="node" transform="translate(20 306)"><rect width="98" height="32" rx="7" /><text x="49" y="21">Cursor</text></g>
+              <g class="node" transform="translate(20 412)"><rect width="98" height="32" rx="7" /><text x="49" y="21">OpenAI SDK</text></g>
+            </g>
+
+            <!-- core seal -->
+            <g class="core" transform="translate(320 260)">
+              <circle class="core-ring" r="46" />
+              <circle class="core-ring core-ring-2" r="46" />
+              <rect class="core-seal" x="-30" y="-30" width="60" height="60" rx="10" />
+              <path class="core-bolt" d="M3 -17 -9 2h9l-2 15 13-19H2z" />
+            </g>
+
+            <!-- upstreams -->
+            <g class="nodes nodes-up">
+              <g class="node up" data-up="0" transform="translate(512 60)"><rect width="112" height="36" rx="7" /><text class="up-kind" x="12" y="15">订阅 · SUB</text><text class="up-name" x="12" y="29">Claude Max</text><circle class="up-led" cx="100" cy="18" r="3.5" /></g>
+              <g class="node up" data-up="1" transform="translate(512 152)"><rect width="112" height="36" rx="7" /><text class="up-kind" x="12" y="15">订阅 · SUB</text><text class="up-name" x="12" y="29">Codex Pro</text><circle class="up-led" cx="100" cy="18" r="3.5" /></g>
+              <g class="node up" data-up="2" transform="translate(512 244)"><rect width="112" height="36" rx="7" /><text class="up-kind" x="12" y="15">自部署 · SELF</text><text class="up-name" x="12" y="29">vLLM · 4090</text><circle class="up-led" cx="100" cy="18" r="3.5" /></g>
+              <g class="node up" data-up="3" transform="translate(512 336)"><rect width="112" height="36" rx="7" /><text class="up-kind" x="12" y="15">官方 · API</text><text class="up-name" x="12" y="29">DeepSeek</text><circle class="up-led" cx="100" cy="18" r="3.5" /></g>
+              <g class="node up" data-up="4" transform="translate(512 428)"><rect width="112" height="36" rx="7" /><text class="up-kind" x="12" y="15">官方 · API</text><text class="up-name" x="12" y="29">Gemini</text><circle class="up-led" cx="100" cy="18" r="3.5" /></g>
+            </g>
+            <g class="limit-stamp" id="limitStamp" opacity="0">
+              <rect x="-30" y="-13" width="60" height="26" rx="4" />
+              <text y="5">429</text>
+            </g>
+          </svg>
+          <figcaption class="router-log" aria-live="polite">
+            <span class="log-time" id="logTime">--:--:--</span>
+            <span class="log-text" id="logText"><span class="zh">4 个会话粘在各自的上游，缓存持续命中</span><span class="en">4 sessions pinned to their upstreams, cache stays warm</span></span>
+          </figcaption>
+        </figure>
+      </div>
+      <a class="scroll-hint" href="#tape" aria-label="向下滚动">
+        <span class="scroll-hint-line"></span>
+      </a>
+    </section>
+
+    <!-- ============ Protocol tape ============ -->
+    <section class="tape" id="tape" aria-label="支持的协议与客户端">
+      <div class="tape-row" data-dir="-1">
+        <div class="tape-track">
+          <span>/v1/chat/completions</span><i></i><span>/v1/responses</span><i></i><span>/v1/messages</span><i></i><span>/v1beta/models:generateContent</span><i></i><span>/v1/embeddings</span><i></i><span>/v1/rerank</span><i></i><span>/v1/images/generations</span><i></i><span>/v1/audio/speech</span><i></i><span>/v1/audio/transcriptions</span><i></i>
+        </div>
+      </div>
+      <div class="tape-row tape-row--alt" data-dir="1">
+        <div class="tape-track">
+          <span>Claude Code</span><i></i><span>Codex CLI</span><i></i><span>OpenCode</span><i></i><span>Gemini CLI</span><i></i><span>Cursor</span><i></i><span>Aider</span><i></i><span>Goose</span><i></i><span>Cherry Studio</span><i></i><span>vLLM</span><i></i><span>SGLang</span><i></i><span>Ollama</span><i></i><span>llama.cpp</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Three sources (pinned horizontal) ============ -->
+    <section class="sources" id="sources">
+      <div class="wrap sources-head">
+        <p class="kicker">§ 01</p>
+        <h2 class="h2 reveal-title"><span class="zh">三种算力，一个入口。</span><span class="en">Three kinds of compute. One door.</span></h2>
+        <p class="lead reveal">
+          <span class="zh">你手上可能同时有包月订阅、一台闲置显卡和几把官方 Key。Flash Studio 把它们放进同一个池子，按「先用包月、再用自己的、最后按量」自动排队。</span>
+          <span class="en">Subscriptions, an idle GPU, a few official keys — pooled together and spent in order: flat-rate first, your own hardware next, pay-as-you-go last.</span>
+        </p>
+      </div>
+      <div class="sources-pin" id="sourcesPin">
+        <div class="sources-track" id="sourcesTrack">
+          <article class="src-card">
+            <div class="src-media"><img src="./assets/img/obj-subscription.jpg" alt="" loading="lazy" /></div>
+            <div class="src-body">
+              <span class="src-num">01</span>
+              <h3><span class="zh">订阅转发</span><span class="en">Subscription relay</span></h3>
+              <p><span class="zh">Claude、Codex、OpenCode Go 这类包月额度，按 Tier 优先消耗，带养号护盾，不浪费每月的固定开销。</span><span class="en">Claude, Codex and OpenCode Go plans spent first by tier, with a pacing shield so the flat fee never goes to waste.</span></p>
+              <ul class="chips"><li>Tier 1 优先</li><li>养号护盾</li><li>额度探测</li></ul>
+            </div>
+          </article>
+          <article class="src-card">
+            <div class="src-media"><img src="./assets/img/obj-selfhosted.jpg" alt="" loading="lazy" /></div>
+            <div class="src-body">
+              <span class="src-num">02</span>
+              <h3><span class="zh">自部署模型</span><span class="en">Self-hosted models</span></h3>
+              <p><span class="zh">vLLM / SGLang / Ollama / llama.cpp 一键识别引擎，读取 KV 占用自动调并发，显卡满载也不排长队。</span><span class="en">vLLM, SGLang, Ollama and llama.cpp auto-detected; concurrency tuned from live KV usage so a busy GPU never builds a queue.</span></p>
+              <ul class="chips"><li>引擎自动识别</li><li>AIMD 自适应并发</li><li>KV 遥测</li></ul>
+            </div>
+          </article>
+          <article class="src-card">
+            <div class="src-media"><img src="./assets/img/obj-official-api.jpg" alt="" loading="lazy" /></div>
+            <div class="src-body">
+              <span class="src-num">03</span>
+              <h3><span class="zh">官方 / 聚合 API</span><span class="en">Official & aggregator APIs</span></h3>
+              <p><span class="zh">DeepSeek、Gemini、OpenRouter、SiliconFlow、One-API / New-API 中转……作为兜底，自动查余额，空 Key 自动避让。</span><span class="en">DeepSeek, Gemini, OpenRouter, SiliconFlow, One-API / New-API relays as the safety net — balances polled, empty keys skipped.</span></p>
+              <ul class="chips"><li>多 Key 轮询池</li><li>余额探测</li><li>按量兜底</li></ul>
+            </div>
+          </article>
+          <article class="src-card src-card--end">
+            <div class="src-end">
+              <span class="src-end-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M13 2.5 5 13h6l-1 8.5L19 11h-6z" /></svg>
+              </span>
+              <p class="src-end-title"><span class="zh">对外只有一个地址。</span><span class="en">One address for every client.</span></p>
+              <code class="src-end-code">https://your-gateway/v1</code>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Guard: sticky scrollytelling ============ -->
+    <section class="guard" id="guard">
+      <div class="wrap">
+        <div class="guard-head">
+          <p class="kicker">§ 02</p>
+          <h2 class="h2 reveal-title"><span class="zh">它替你盯着的四件事。</span><span class="en">Four things it watches for you.</span></h2>
+        </div>
+        <div class="guard-grid">
+          <div class="guard-stage" id="guardStage">
+            <div class="sheet">
+              <!-- demo 0: sticky cache -->
+              <div class="demo is-active" data-demo="0">
+                <div class="demo-chat">
+                  <div class="bubble b-user">重构 auth 模块</div>
+                  <div class="bubble b-ai">已读取 42 个文件…</div>
+                  <div class="bubble b-user">再补上单测</div>
+                  <div class="bubble b-ai">沿用上文上下文…</div>
+                </div>
+                <div class="demo-meter">
+                  <div class="meter-row"><span class="zh">缓存命中</span><span class="en">Cache hit</span><b class="odo" data-to="92" data-suffix="%">0%</b></div>
+                  <div class="meter-bar"><span style="--v:.92"></span></div>
+                  <div class="meter-row"><span class="zh">命中部分单价</span><span class="en">Hit price</span><b><span class="odo" data-to="50" data-prefix="↓ " data-suffix="×">↓ 0×</span></b></div>
+                </div>
+                <p class="demo-note"><span class="zh">同一会话始终钉在同一个健康上游</span><span class="en">The same session always lands on the same healthy upstream</span></p>
+              </div>
+              <!-- demo 1: failover -->
+              <div class="demo" data-demo="1">
+                <svg class="fail-svg" viewBox="0 0 360 220" aria-hidden="true">
+                  <path class="fl fl-a" d="M20 110 C 120 110, 150 40, 300 40" />
+                  <path class="fl fl-b" d="M20 110 C 120 110, 150 110, 300 110" />
+                  <path class="fl fl-c" d="M20 110 C 120 110, 150 180, 300 180" />
+                  <g class="fl-node" transform="translate(300 40)"><circle r="7" /></g>
+                  <g class="fl-node" transform="translate(300 110)"><circle r="7" /></g>
+                  <g class="fl-node" transform="translate(300 180)"><circle r="7" /></g>
+                  <text class="fl-tag fl-tag-a" x="290" y="22">429</text>
+                  <circle class="fl-drop" r="6" cx="20" cy="110" />
+                </svg>
+                <button class="btn btn-paper btn-sm" type="button" id="failBtn"><span class="zh">模拟上游 429</span><span class="en">Simulate a 429</span></button>
+                <p class="demo-note"><span class="zh">首字之前无感切到备用渠道，客户端什么都不用做</span><span class="en">Switched before the first token — the client never notices</span></p>
+              </div>
+              <!-- demo 2: ledger -->
+              <div class="demo" data-demo="2">
+                <div class="ledger">
+                  <div class="ledger-row"><span class="zh">用户扣费</span><span class="en">User debit</span><b>−12.480000</b></div>
+                  <div class="ledger-row"><span class="zh">渠道成本</span><span class="en">Upstream cost</span><b>+9.984000</b></div>
+                  <div class="ledger-row"><span class="zh">站点毛利</span><span class="en">Site margin</span><b>+2.496000</b></div>
+                  <div class="ledger-row ledger-sum"><span class="zh">合计</span><span class="en">Net</span><b>0.000000</b></div>
+                  <span class="stamp stamp-ledger"><span class="zh">平账</span><span class="en">Balanced</span></span>
+                </div>
+                <p class="demo-note"><span class="zh">6 位精度复式账本，每一笔都能对上</span><span class="en">Six-decimal double-entry ledger — every entry reconciles</span></p>
+              </div>
+              <!-- demo 3: verify -->
+              <div class="demo" data-demo="3">
+                <div class="verify">
+                  <svg class="fingerprint" viewBox="0 0 120 120" aria-hidden="true">
+                    <path d="M60 18c-23 0-42 19-42 42" /><path d="M60 30c-16.6 0-30 13.4-30 30v8" /><path d="M60 42c-10 0-18 8-18 18v14c0 6 2 12 5 17" /><path d="M60 54c-3.3 0-6 2.7-6 6v16c0 10 4 19 11 26" /><path d="M72 60c0-6.6-5.4-12-12-12" /><path d="M66 60v14c0 8 3 15 8 21" /><path d="M84 60c0-13.3-10.7-24-24-24" /><path d="M78 66v8c0 5 1 10 3 14" /><path d="M96 60c0-19.9-16.1-36-36-36" /><path d="M90 70v4c0 3-.4 6-1 9" /><path d="M102 60c0-23-19-42-42-42" />
+                  </svg>
+                  <div class="verify-meta">
+                    <b>ModelDial</b>
+                    <span class="zh">17 系列 · 82 型号指纹基准</span><span class="en">17 families · 82 model fingerprints</span>
+                  </div>
+                  <span class="stamp stamp-verify"><span class="zh">验真</span><span class="en">Verified</span></span>
+                </div>
+                <p class="demo-note"><span class="zh">上游说是哪个模型，就得真是那个模型</span><span class="en">If an upstream claims a model, it had better be that model</span></p>
+              </div>
+            </div>
+            <div class="stage-dots" aria-hidden="true"><i class="is-on"></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="guard-steps">
+            <article class="g-step" data-step="0">
+              <span class="g-num">01</span>
+              <h3><span class="zh">保住 50 倍缓存</span><span class="en">Keep the 50× cache</span></h3>
+              <p><span class="zh">按会话头或对话前缀指纹做粘性路由。Claude Code 这类多轮 Agent 不会被打散到不同上游，命中部分的价格低一个数量级。</span><span class="en">Sticky routing by session header or prompt-prefix fingerprint keeps multi-turn agents on one upstream, where cached tokens cost an order of magnitude less.</span></p>
+            </article>
+            <article class="g-step" data-step="1">
+              <span class="g-num">02</span>
+              <h3><span class="zh">撞限流，秒切</span><span class="en">Hit a limit, switch instantly</span></h3>
+              <p><span class="zh">遇到 429 / 402 / 5xx 或首字超时，渠道自动冷却，在第一个字吐出前换到备用渠道。P95 慢的渠道同级内自动降权。</span><span class="en">On 429 / 402 / 5xx or a slow first token the channel cools down and traffic moves before a single token streams. Slow P95 channels lose weight automatically.</span></p>
+            </article>
+            <article class="g-step" data-step="2">
+              <span class="g-num">03</span>
+              <h3><span class="zh">每一分钱都记得清</span><span class="en">Every cent accounted for</span></h3>
+              <p><span class="zh">整数微元复式记账，扣费、成本、毛利永远零和。本地 BPE 复核 Token，上游虚报一眼看出。</span><span class="en">Integer micro-unit double-entry bookkeeping keeps debits, costs and margin zero-sum. Local BPE recounts tokens to catch inflated usage.</span></p>
+            </article>
+            <article class="g-step" data-step="3">
+              <span class="g-num">04</span>
+              <h3><span class="zh">防掺水验真</span><span class="en">No watered-down models</span></h3>
+              <p><span class="zh">内置 ModelDial 指纹抽检，随机掺假、长短输入对比多种模式，揪出拿小模型冒充大模型的上游。</span><span class="en">Built-in ModelDial fingerprint probes — random, long-input and A/B modes — expose upstreams passing off small models as big ones.</span></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Portals: page-turn deck ============ -->
+    <section class="portals" id="portals">
+      <div class="wrap portals-head">
+        <p class="kicker">§ 03</p>
+        <h2 class="h2 reveal-title"><span class="zh">一套纸面，两种身份。</span><span class="en">One sheet of paper, two roles.</span></h2>
+        <p class="lead reveal"><span class="zh">站长和用户各有自己的工作台，内嵌在同一个进程里，不需要另起前端。</span><span class="en">Operators and users each get a workspace — all served from the same single process.</span></p>
+      </div>
+      <div class="portals-pin" id="portalsPin">
+        <div class="wrap portals-grid">
+          <ol class="portal-tabs" id="portalTabs">
+            <li class="is-on"><span class="pt-num">I</span><span><b class="zh">运营控制台</b><b class="en">Operator console</b><small class="zh">渠道池、营收、缓存省钱实绩</small><small class="en">Channels, revenue, cache savings</small></span></li>
+            <li><span class="pt-num">II</span><span><b class="zh">个人工作台</b><b class="en">Buyer workspace</b><small class="zh">余额、子 Key、一键接入</small><small class="en">Balance, sub-keys, one-line setup</small></span></li>
+            <li><span class="pt-num">III</span><span><b class="zh">模型与试玩</b><b class="en">Models & playground</b><small class="zh">单价目录、Arena 对比、多模态</small><small class="en">Price list, arena, multimodal</small></span></li>
+            <li><span class="pt-num">IV</span><span><b class="zh">验货与信誉</b><b class="en">Verification</b><small class="zh">指纹抽检、信誉路由权重</small><small class="en">Fingerprint probes, reputation</small></span></li>
+          </ol>
+          <div class="deck" id="deck">
+            <figure class="deck-page" style="--i:0"><div class="frame-bar"><i></i><i></i><i></i><span>/app/overview</span></div><img src="./assets/img/shot-operator.jpg" alt="运营控制台截图" loading="lazy" /></figure>
+            <figure class="deck-page" style="--i:1"><div class="frame-bar"><i></i><i></i><i></i><span>/app/user/overview</span></div><img src="./assets/img/shot-user.jpg" alt="个人工作台截图" loading="lazy" /></figure>
+            <figure class="deck-page" style="--i:2"><div class="frame-bar"><i></i><i></i><i></i><span>/app/user/models</span></div><img src="./assets/img/shot-models.jpg" alt="模型目录截图" loading="lazy" /></figure>
+            <figure class="deck-page" style="--i:3"><div class="frame-bar"><i></i><i></i><i></i><span>/app/verification</span></div><img src="./assets/img/shot-verify.jpg" alt="验货与信誉截图" loading="lazy" /></figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Numbers ============ -->
+    <section class="numbers" aria-label="关键数字">
+      <div class="wrap numbers-grid">
+        <div class="num"><b class="odo" data-to="1">0</b><span class="zh">个进程，零外部数据库</span><span class="en">process, zero external DB</span></div>
+        <div class="num"><b class="odo" data-to="3">0</b><span class="zh">种原生协议双向互转</span><span class="en">native protocols, translated both ways</span></div>
+        <div class="num"><b class="odo" data-to="82">0</b><span class="zh">个模型指纹验真基准</span><span class="en">model fingerprints for verification</span></div>
+        <div class="num"><b class="odo" data-to="6">0</b><span class="zh">款 Agent 一条命令接入</span><span class="en">coding agents, one-line setup</span></div>
+      </div>
+    </section>
+
+    <!-- ============ Deploy ============ -->
+    <section class="deploy" id="deploy">
+      <div class="wrap deploy-grid">
+        <div class="deploy-copy">
+          <p class="kicker">§ 04</p>
+          <h2 class="h2 reveal-title"><span class="zh">一条命令，就是一座网关。</span><span class="en">One command. One gateway.</span></h2>
+          <p class="lead reveal"><span class="zh">Node.js 22 + 内置 <code>node:sqlite</code>，没有 Redis、没有 Postgres。整库就是一个文件，备份就是复制。</span><span class="en">Node.js 22 with built-in <code>node:sqlite</code>. No Redis, no Postgres. The database is one file; backing up is copying it.</span></p>
+          <ul class="deploy-facts reveal">
+            <li><span class="zh">Docker Compose 任意云服务器</span><span class="en">Docker Compose on any VPS</span></li>
+            <li><span class="zh">GCP 香港一键生产套件</span><span class="en">One-click GCP Hong Kong kit</span></li>
+            <li><span class="zh">内置备份 / 恢复脚本</span><span class="en">Built-in backup & restore</span></li>
+          </ul>
+        </div>
+        <div class="term reveal" id="term">
+          <div class="term-tabs" role="tablist">
+            <button role="tab" class="is-on" data-cmd="0">Docker</button>
+            <button role="tab" data-cmd="1">Node.js</button>
+            <button role="tab" data-cmd="2">Claude Code</button>
+            <span class="term-tab-ink" aria-hidden="true"></span>
+          </div>
+          <pre class="term-body"><code id="termCode"></code><span class="caret" aria-hidden="true"></span></pre>
+          <button class="term-copy" type="button" id="termCopy">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></svg>
+            <span class="zh">复制</span><span class="en">Copy</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ License: hardcovers ============ -->
+    <section class="license" id="license">
+      <div class="wrap license-grid">
+        <div>
+          <p class="kicker">§ 05</p>
+          <h2 class="h2 reveal-title"><span class="zh">两本许可证，写得很清楚。</span><span class="en">Two licenses, plainly written.</span></h2>
+          <p class="lead reveal"><span class="zh">网关底座永久宽松开源；多商家市场模块自用免费，只禁止拿去直接开竞争平台，满两年自动转为 Apache-2.0。</span><span class="en">The gateway core is permissively open forever. Marketplace modules are free for internal use, only barred from running a competing platform — and become Apache-2.0 after two years.</span></p>
+        </div>
+        <div class="books">
+          <a class="book book--ink" href="https://github.com/tyyt53909-create/flash-studio/blob/main/LICENSE" target="_blank" rel="noopener">
+            <span class="book-ed">CORE</span>
+            <span class="book-title">Apache-2.0</span>
+            <span class="book-desc"><span class="zh">网关 · 路由 · 自部署 · 部署套件</span><span class="en">Gateway · routing · self-hosting · deploy kit</span></span>
+          </a>
+          <a class="book book--terra" href="https://github.com/tyyt53909-create/flash-studio/blob/main/LICENSE.FSL" target="_blank" rel="noopener">
+            <span class="book-ed">MARKET</span>
+            <span class="book-title">FSL-1.1</span>
+            <span class="book-desc"><span class="zh">多商家 · 清分 · 担保结算 · 仲裁</span><span class="en">Multi-merchant · clearing · escrow · arbitration</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Night CTA ============ -->
+    <section class="night" id="night">
+      <img class="night-art" src="./assets/img/cta-night.jpg" alt="" aria-hidden="true" loading="lazy" />
+      <div class="wrap night-inner">
+        <span class="seal-drop" id="sealDrop" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2.5 5 13h6l-1 8.5L19 11h-6z" /></svg>
+        </span>
+        <h2 class="night-title reveal-title"><span class="zh">搭一座你自己的算力站。</span><span class="en">Build your own compute station.</span></h2>
+        <div class="night-cta reveal">
+          <a class="btn btn-gold magnetic" href="https://github.com/tyyt53909-create/flash-studio" target="_blank" rel="noopener"><span class="zh">在 GitHub 上开始</span><span class="en">Start on GitHub</span></a>
+          <a class="btn btn-ghost-light magnetic" href="https://github.com/tyyt53909-create/flash-studio/tree/main/docs/guides" target="_blank" rel="noopener"><span class="zh">阅读上手指南</span><span class="en">Read the guides</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span class="foot-brand">✦ Flash Studio <span class="zh">· 把散落的算力，汇成一条墨线</span><span class="en">· scattered compute, one ink line</span></span>
+      <nav class="foot-links">
+        <a href="https://github.com/tyyt53909-create/flash-studio" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/tyyt53909-create/flash-studio/blob/main/docs/deploy/%E4%B8%8A%E7%BA%BF%E9%83%A8%E7%BD%B2%E6%8C%87%E5%8D%97.md" target="_blank" rel="noopener"><span class="zh">部署指南</span><span class="en">Deploy guide</span></a>
+        <a href="https://github.com/tyyt53909-create/flash-studio/blob/main/TRADEMARK.md" target="_blank" rel="noopener"><span class="zh">商标</span><span class="en">Trademark</span></a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./assets/vendor/gsap.min.js"></script>
+  <script src="./assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="./assets/vendor/SplitText.min.js"></script>
+  <script src="./assets/vendor/MotionPathPlugin.min.js"></script>
+  <script src="./assets/vendor/DrawSVGPlugin.min.js"></script>
+  <script src="./assets/vendor/lenis.min.js"></script>
+  <script src="./assets/js/landing.js"></script>
+</body>
+</html>

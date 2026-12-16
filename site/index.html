@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flash Studio — 更稳、更省的 AI 编程接口</title>
+  <meta name="description" content="一个 Key 接入 Claude Code、Codex、Cursor。自动保住上下文缓存，上游堵了秒切备用线路，按实际用量透明计费。" />
+  <meta name="theme-color" content="#faf8f4" />
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg" />
+  <script src="./theme-init.js"></script>
+  <script src="./brand.config.js"></script>
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./sections.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- ============ Header ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="首页">
+        <span class="brand-seal" id="brandSeal" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M13 2.5 5 13h6l-1 8.5L19 11h-6z"></path></svg>
+        </span>
+        <span class="brand-name" data-brand-name>Flash Studio</span>
+      </a>
+      <nav class="topnav" aria-label="主导航">
+        <a href="#how" class="topnav-link"><span class="zh">接入</span><span class="en">Setup</span></a>
+        <a href="#live" class="topnav-link"><span class="zh">稳定性</span><span class="en">Reliability</span></a>
+        <a href="#pricing" class="topnav-link"><span class="zh">价格</span><span class="en">Pricing</span></a>
+        <a href="#faq" class="topnav-link"><span class="zh">常见问题</span><span class="en">FAQ</span></a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="langToggle" aria-label="切换语言 / Switch language">
+          <span class="lang-zh">中</span><span class="lang-sep">/</span><span class="lang-en">EN</span>
+        </button>
+        <button type="button" class="icon-btn icon-btn--round" id="themeToggle" aria-label="切换日间 / 夜间">
+          <svg class="ico ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+          <svg class="ico ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        </button>
+        <a href="/app" class="link-quiet header-login" data-console-link><span class="zh">登录</span><span class="en">Log in</span></a>
+        <a href="/app" class="btn btn--ink btn--sm" data-console-link><span class="zh">开始使用</span><span class="en">Get started</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ Hero ============ -->
+    <section class="hero">
+      <div class="hero-art" aria-hidden="true"><img src="./img/hero.jpg" alt="" id="heroArt" /></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <a class="status-pill fx-in" href="/status" id="statusPill">
+            <span class="status-dot" data-state="loading"></span>
+            <span id="statusPillText"><span class="zh">正在读取实时线路…</span><span class="en">Checking live routes…</span></span>
+          </a>
+          <h1 class="hero-title" id="heroTitle">
+            <span class="zh"><span class="t-line">同样的 Claude Code，</span><span class="t-line">更稳，<span class="t-mark">也更省</span>。</span></span>
+            <span class="en"><span class="t-line">Same Claude Code.</span><span class="t-line">Steadier, <span class="t-mark">and cheaper.</span></span></span>
+          </h1>
+          <p class="hero-sub fx-in" id="heroSub">
+            <span class="zh">一个 Key 接入 Claude Code、Codex、Cursor。自动保住上下文缓存，上游堵了秒切备用线路，按实际用量透明计费。</span>
+            <span class="en">One key for Claude Code, Codex and Cursor. Context cache kept warm, congested upstreams skipped in milliseconds, billed exactly by usage.</span>
+          </p>
+          <div class="hero-cta fx-in">
+            <a href="/app" class="btn btn--ink" data-console-link>
+              <span class="zh">免费注册，拿到 Key</span><span class="en">Sign up &amp; get a key</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a href="#pricing" class="btn btn--paper"><span class="zh">看看价格</span><span class="en">See pricing</span></a>
+          </div>
+        </div>
+
+        <!-- Signature: printing receipt -->
+        <figure class="receipt-wrap fx-in" aria-label="一次编码会话的账单示例">
+          <div class="receipt" id="receipt">
+            <div class="receipt-head">
+              <span class="receipt-brand" data-brand-name>Flash Studio</span>
+              <span class="receipt-time" id="receiptTime">--:--</span>
+            </div>
+            <p class="receipt-title"><span class="zh">一次 Claude Code 编码会话</span><span class="en">One Claude Code session</span></p>
+            <ul class="receipt-lines">
+              <li><span class="zh">输入上下文</span><span class="en">Input context</span><b>120,000 tok</b></li>
+              <li><span class="zh">其中缓存命中</span><span class="en">Served from cache</span><b class="r-accent"><span data-roll="92">0</span>%</b></li>
+              <li><span class="zh">输出</span><span class="en">Output</span><b>8,000 tok</b></li>
+              <li class="r-dash"><span class="zh">不走缓存</span><span class="en">Without cache</span><b class="r-strike">¥<span id="rcNoCache">0.152</span></b></li>
+              <li class="r-total"><span class="zh">本次实付</span><span class="en">You pay</span><b>¥<span id="rcPay">0.000</span></b></li>
+            </ul>
+            <p class="receipt-foot"><span id="receiptModel">DeepSeek Flash</span> · <span class="zh">按站内实时单价</span><span class="en">live site price</span></p>
+            <span class="receipt-stamp" id="receiptStamp"><span class="zh">省</span><span class="en">SAVED</span> <b id="rcSave">71%</b></span>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ Tools tape ============ -->
+    <section class="tools" aria-label="支持的工具">
+      <p class="tools-label"><span class="zh">接入你已经在用的工具</span><span class="en">Works with the tools you already use</span></p>
+      <div class="tools-row">
+        <div class="tools-track">
+          <span>Claude Code</span><i></i><span>Codex CLI</span><i></i><span>Cursor</span><i></i><span>OpenCode</span><i></i><span>Gemini CLI</span><i></i><span>Cherry Studio</span><i></i><span>Aider</span><i></i><span>Goose</span><i></i><span>OpenAI SDK</span><i></i><span>Anthropic SDK</span><i></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ How ============ -->
+    <section class="how" id="how">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">01</span>
+          <h2 class="section-title fx-title"><span class="zh">三步接入，不用改代码。</span><span class="en">Three steps. No code changes.</span></h2>
+        </div>
+        <div class="how-grid">
+          <ol class="how-steps">
+            <li class="how-step fx-in"><span class="step-num">1</span><div><h3><span class="zh">注册，拿到 Key</span><span class="en">Sign up, get a key</span></h3><p><span class="zh">邮箱或第三方账号登录，在工作台签发一把子 Key。</span><span class="en">Log in with email or a social account and issue a key.</span></p></div></li>
+            <li class="how-step fx-in"><span class="step-num">2</span><div><h3><span class="zh">粘贴一行命令</span><span class="en">Paste one command</span></h3><p><span class="zh">自动备份原配置并写入新地址，随时一键还原。</span><span class="en">Backs up your config, writes the new endpoint, one-line rollback.</span></p></div></li>
+            <li class="how-step fx-in"><span class="step-num">3</span><div><h3><span class="zh">照常使用</span><span class="en">Keep working</span></h3><p><span class="zh">工具、习惯、快捷键都不变，只有账单变了。</span><span class="en">Same tools, same habits — only the bill changes.</span></p></div></li>
+          </ol>
+          <div class="term fx-in" id="term">
+            <div class="term-tabs" role="tablist" id="termTabs">
+              <button type="button" role="tab" class="is-on" data-client="claude-code">Claude Code</button>
+              <button type="button" role="tab" data-client="codex">Codex</button>
+              <button type="button" role="tab" data-client="opencode">OpenCode</button>
+              <button type="button" role="tab" data-client="sdk">SDK</button>
+              <span class="term-ink" aria-hidden="true"></span>
+            </div>
+            <pre class="term-body"><code id="termCode"></code><span class="caret" aria-hidden="true"></span></pre>
+            <button type="button" class="term-copy" id="termCopy">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h8"></path></svg>
+              <span class="zh">复制</span><span class="en">Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Live reliability ============ -->
+    <section class="live" id="live">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">02</span>
+          <h2 class="section-title fx-title"><span class="zh">稳不稳，看实时数据。</span><span class="en">Reliability you can watch.</span></h2>
+          <p class="section-lead fx-in"><span class="zh">下面的数字来自线上探测，每 20 秒刷新一次，不需要登录。</span><span class="en">Live probe data, refreshed every 20 seconds. No login needed.</span></p>
+        </div>
+        <div class="live-grid">
+          <div class="live-board fx-in">
+            <div class="board-head">
+              <span><span class="zh">模型线路</span><span class="en">Model routes</span></span>
+              <a href="/status" class="link-quiet"><span class="zh">完整状态页</span><span class="en">Full status</span> →</a>
+            </div>
+            <ul class="board-list" id="boardList">
+              <li class="board-row is-skeleton"><span></span><span></span></li>
+              <li class="board-row is-skeleton"><span></span><span></span></li>
+              <li class="board-row is-skeleton"><span></span><span></span></li>
+            </ul>
+          </div>
+          <div class="live-facts">
+            <div class="fact fx-in"><b data-live="availability">—</b><span><span class="zh">24 小时可用率</span><span class="en">24h availability</span></span></div>
+            <div class="fact fx-in"><b data-live="verified">—</b><span><span class="zh">公开模型通过指纹验真</span><span class="en">public models fingerprint-verified</span></span></div>
+            <div class="fact fx-in"><b data-live="bpe">—</b><span><span class="zh">近 30 天拦下的虚报 Token</span><span class="en">inflated tokens blocked (30d)</span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Pricing ============ -->
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">03</span>
+          <h2 class="section-title fx-title"><span class="zh">价格明码标在纸上。</span><span class="en">Prices, printed plainly.</span></h2>
+          <p class="section-lead fx-in"><span class="zh">按量充值永久有效；写代码多的选月卡，用完自动回退按量余额，不会断流。</span><span class="en">Pay-as-you-go credits never expire. Heavy coders pick a monthly plan that falls back to credits — never cut off.</span></p>
+        </div>
+        <div class="seg fx-in" role="tablist" id="priceSeg">
+          <button type="button" class="is-on" data-pane="plans"><span class="zh">编程月卡</span><span class="en">Monthly plans</span></button>
+          <button type="button" data-pane="topup"><span class="zh">按量充值</span><span class="en">Pay as you go</span></button>
+          <button type="button" data-pane="models"><span class="zh">模型单价</span><span class="en">Model prices</span></button>
+          <span class="seg-pill" aria-hidden="true"></span>
+        </div>
+        <div class="price-panes">
+          <div class="price-pane is-on" data-pane="plans"><div class="tag-grid" id="planGrid"></div></div>
+          <div class="price-pane" data-pane="topup"><div class="tag-grid" id="topupGrid"></div></div>
+          <div class="price-pane" data-pane="models"><div class="model-table" id="modelTable"></div></div>
+        </div>
+        <p class="pricing-note"><a href="/pricing" class="link-quiet"><span class="zh">打开省钱估算器，算算你每月能省多少</span><span class="en">Open the savings estimator</span> →</a></p>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq" id="faq">
+      <div class="container faq-grid">
+        <div class="section-head">
+          <span class="kicker">04</span>
+          <h2 class="section-title fx-title"><span class="zh">你可能想问。</span><span class="en">You might be wondering.</span></h2>
+          <p class="section-lead fx-in" id="contactLine"></p>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+
+    <!-- ============ Night CTA ============ -->
+    <section class="night">
+      <img class="night-art" src="./img/night.jpg" alt="" aria-hidden="true" loading="lazy" />
+      <div class="container night-inner">
+        <h2 class="night-title fx-title"><span class="zh">今晚就把工具接上。</span><span class="en">Plug your tools in tonight.</span></h2>
+        <p class="night-sub fx-in" id="nightSub"><span class="zh">注册后在工作台签发 Key，三分钟跑通。</span><span class="en">Sign up, issue a key, and you are running in three minutes.</span></p>
+        <a href="/app" class="btn btn--gold fx-in" data-console-link><span class="zh">开始使用</span><span class="en">Get started</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">✦ <span data-brand-name>Flash Studio</span></span>
+      <nav class="footer-links">
+        <a href="/status"><span class="zh">实时状态</span><span class="en">Status</span></a>
+        <a href="/pricing"><span class="zh">价格与估算</span><span class="en">Pricing</span></a>
+        <a href="/quota"><span class="zh">免登录查额</span><span class="en">Check balance</span></a>
+        <a href="/app" data-console-link><span class="zh">控制台</span><span class="en">Console</span></a>
+      </nav>
+      <span class="footer-powered" id="poweredBy">Powered by Flash Studio (Apache-2.0 Core)</span>
+    </div>
+  </footer>
+
+  <script src="./vendor/gsap.min.js"></script>
+  <script src="./vendor/ScrollTrigger.min.js"></script>
+  <script src="./vendor/SplitText.min.js"></script>
+  <script src="./vendor/DrawSVGPlugin.min.js"></script>
+  <script src="./vendor/lenis.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

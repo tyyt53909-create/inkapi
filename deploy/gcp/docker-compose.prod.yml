@@ -1,0 +1,65 @@
+services:
+  flash-studio:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    container_name: flash-studio
+    restart: unless-stopped
+    # SECURITY: Port 3456 is NEVER published to the host (0.0.0.0).
+    # Only Caddy on the internal bridge network can reach flash-studio:3456.
+    expose:
+      - "3456"
+    env_file:
+      - path: ../../.env
+        required: false
+    environment:
+      - NODE_ENV=production
+      - HOST=0.0.0.0
+      - PORT=3456
+      - DATA_DIR=/app/data
+      - TRUST_PROXY=true
+      - MAX_BODY_MB=50
+    volumes:
+      - /var/lib/flash-studio/data:/app/data
+    networks:
+      - flash_internal
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: flash-studio-caddy
+    restart: unless-stopped
+    depends_on:
+      flash-studio:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    env_file:
+      - path: ../../.env
+        required: false
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+      - /var/log/caddy:/var/log/caddy
+    networks:
+      - flash_internal
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "50m"
+        max-file: "5"
+
+networks:
+  flash_internal:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:

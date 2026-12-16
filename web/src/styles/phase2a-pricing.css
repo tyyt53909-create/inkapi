@@ -1,0 +1,742 @@
+/* ==========================================================================
+   Phase 2A Line 3 — Warm Paper Editorial Pricing, OAuth & Referral Styles
+   Uses tokens.css semantic variables exclusively (light & dark compatible).
+   ========================================================================== */
+
+/* ---------- Public /pricing Page ---------- */
+
+.p2a-pricing-shell {
+  min-height: 100vh;
+  background-color: var(--paper, var(--surface));
+  background-image:
+    linear-gradient(to right, var(--grid-line, var(--border-soft)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line, var(--border-soft)) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-attachment: fixed;
+  color: var(--fg);
+  padding: 24px 20px 64px;
+}
+
+.p2a-pricing-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.p2a-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: var(--page-sheet, var(--bg));
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elev-card);
+}
+
+.p2a-topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.p2a-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.p2a-hero {
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  border: 1px solid var(--ink-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 30px;
+  box-shadow: var(--elev-raised);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.p2a-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.p2a-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.p2a-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--ink-fg);
+}
+
+.p2a-hero-sub {
+  margin: 8px 0 0;
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.p2a-anchor-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--ink-border);
+  background: var(--ink-chip-bg);
+  color: var(--gold);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.p2a-hero-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ink-border);
+}
+
+.p2a-hero-stat-label {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.p2a-hero-stat-value {
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-sheet {
+  background: var(--page-sheet, var(--bg));
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--elev-card);
+}
+
+.p2a-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.p2a-section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--fg);
+  letter-spacing: -0.015em;
+}
+
+.p2a-section-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- Coding Monthly Plans Grid ---------- */
+
+.p2a-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.p2a-plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  transition: transform var(--dur-fast) var(--ease-spring),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.p2a-plan-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: var(--elev-hover);
+}
+
+.p2a-plan-card.is-featured {
+  border-color: var(--accent-border);
+  background: var(--page-sheet);
+  box-shadow: var(--elev-card);
+}
+
+.p2a-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.p2a-plan-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.p2a-plan-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.p2a-plan-price {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.p2a-plan-unit {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.p2a-plan-leverage {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  line-height: 1.45;
+}
+
+.p2a-quota-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12.5px;
+}
+
+.p2a-quota-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--fg-2);
+}
+
+.p2a-quota-row strong {
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-plan-target {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: auto;
+}
+
+.p2a-policy-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.p2a-policy-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-subtle);
+}
+
+.p2a-policy-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  margin-bottom: 4px;
+}
+
+.p2a-policy-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ---------- Interactive Coding Savings Estimator ---------- */
+
+.p2a-estimator-presets {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.p2a-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--fg-2);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--dur-instant) var(--ease-out);
+}
+
+.p2a-preset-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--hover);
+}
+
+.p2a-preset-btn.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.p2a-estimator-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.p2a-estimator-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-subtle);
+}
+
+.p2a-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.p2a-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--fg-2);
+}
+
+.p2a-slider-val {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-range {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.p2a-estimator-result {
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  border: 1px solid var(--ink-border);
+  border-radius: var(--radius-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.p2a-result-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.p2a-result-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.p2a-result-savings {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.p2a-result-pct {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-chip-bg-strong);
+  color: var(--ink-fg);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-result-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink-border);
+  font-size: 12.5px;
+}
+
+.p2a-result-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink-muted);
+}
+
+.p2a-result-row strong {
+  color: var(--ink-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-result-recommend {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--ink-chip-bg);
+  border: 1px solid var(--ink-border);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-fg);
+}
+
+.p2a-bpe-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* ---------- PAYG Tiers + Off-Peak ---------- */
+
+.p2a-payg-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.p2a-tier-card {
+  padding: 15px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.p2a-tier-card.has-bonus {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.p2a-tier-price {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-tier-credits {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-tier-note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.p2a-offpeak-banner {
+  margin-top: 16px;
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Pricing Table ---------- */
+
+.p2a-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.p2a-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.p2a-table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--meta);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.p2a-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ---------- OAuth Login Buttons & Security Notice ---------- */
+
+.p2a-oauth-box {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.p2a-oauth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: var(--meta);
+}
+
+.p2a-oauth-divider::before,
+.p2a-oauth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-soft);
+}
+
+.p2a-oauth-btn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.p2a-oauth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--page-sheet);
+  color: var(--fg);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-instant) var(--ease-out),
+    border-color var(--dur-instant) var(--ease-out);
+}
+
+.p2a-oauth-btn:hover {
+  background: var(--hover);
+  border-color: var(--border-strong);
+}
+
+.p2a-oauth-btn:disabled,
+.p2a-oauth-btn-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.p2a-oauth-btn-disabled:hover {
+  background: var(--page-sheet);
+  border-color: var(--border);
+}
+
+.p2a-oauth-btn-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.p2a-oauth-btn-hint {
+  font-size: 11px;
+  color: var(--meta);
+}
+
+.p2a-oauth-notice {
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--warn-border);
+  background: var(--warn-soft);
+  color: var(--fg-2);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.p2a-oauth-notice strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--warn-text);
+  font-size: 12px;
+}
+
+.p2a-oauth-error-banner {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--danger-border);
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* ---------- Settings OAuth Bindings & Referral Dashboard ---------- */
+
+.p2a-binding-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+}
+
+.p2a-binding-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.p2a-ref-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.p2a-ref-kpi {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+}
+
+.p2a-ref-kpi-label {
+  font-size: 11.5px;
+  color: var(--meta);
+}
+
+.p2a-ref-kpi-val {
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .p2a-plans-grid,
+  .p2a-estimator-layout,
+  .p2a-policy-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .p2a-payg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .p2a-hero-strip,
+  .p2a-ref-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .p2a-pricing-shell {
+    padding: 16px 12px 48px;
+  }
+  .p2a-hero,
+  .p2a-sheet {
+    padding: 18px 16px;
+  }
+  .p2a-payg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

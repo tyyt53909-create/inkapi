@@ -1,0 +1,380 @@
+/* ============================================================================
+   Phase 2B-1 · Team Budget Space (Org) & BYOK Workspace Styles
+   Aligned 100% with Warm Paper Studio & Ink Night Candlelight design tokens.
+   ============================================================================ */
+
+.org-ws-root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.org-hero-card {
+  background: var(--page-sheet);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--elev-card);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.org-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.org-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.org-hero-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--fg);
+  margin: 0 0 6px;
+}
+
+.org-hero-subtitle {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--fg-2);
+  margin: 0;
+  max-width: 720px;
+}
+
+.org-switcher-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.org-switcher-select {
+  min-width: 220px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.org-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--fg-2);
+}
+
+.org-role-pill.role-owner {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.org-role-pill.role-member {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+
+.org-role-pill.role-viewer {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
+  color: var(--muted);
+}
+
+.org-subtabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 2px;
+  overflow-x: auto;
+}
+
+.org-subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.org-subtab-btn:hover {
+  color: var(--fg);
+}
+
+.org-subtab-btn.active {
+  color: var(--fg);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+.org-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.org-metric-card {
+  background: var(--page-sheet);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.org-metric-card.ink {
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  border-color: var(--ink-border);
+  box-shadow: var(--elev-ink);
+}
+
+.org-metric-label {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.org-metric-card.ink .org-metric-label {
+  color: var(--ink-muted);
+}
+
+.org-metric-value {
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  line-height: 1.2;
+}
+
+.org-metric-card.ink .org-metric-value {
+  color: var(--ink-fg);
+}
+
+.org-metric-sub {
+  font-size: 11.5px;
+  color: var(--meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.org-metric-card.ink .org-metric-sub {
+  color: var(--ink-muted);
+}
+
+.org-guardrail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.org-guardrail-layer {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.org-guardrail-layer-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.org-guardrail-layer-purpose {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.org-guardrail-layer-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.org-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--chart-track);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.org-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.org-progress-fill.warn {
+  background: var(--warn);
+}
+
+.org-progress-fill.danger {
+  background: var(--danger);
+}
+
+.org-strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.org-strategy-card {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.org-strategy-card:hover:not(:disabled) {
+  border-color: var(--accent-border);
+}
+
+.org-strategy-card.selected {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  box-shadow: var(--focus-ring);
+}
+
+.org-strategy-card:disabled {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.org-privacy-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.org-privacy-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+
+.org-alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--warn-border);
+  background: var(--warn-soft);
+  color: var(--warn-text);
+  font-size: 13px;
+}
+
+.org-sanitized-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.org-key-reveal-box {
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  border: 1px solid var(--ink-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.org-key-reveal-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  word-break: break-all;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--ink-chip-bg-strong);
+  color: var(--gold-soft);
+}
+
+.org-empty-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.org-empty-highlight-card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.org-empty-highlight-card h4 {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  color: var(--fg);
+}
+
+.org-empty-highlight-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--fg-2);
+}

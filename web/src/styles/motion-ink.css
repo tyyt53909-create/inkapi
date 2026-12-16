@@ -1,0 +1,329 @@
+/* ============================================================================
+   Ink Motion Layer · 纸墨动效层（工作台）
+   纯 CSS、只作用于 transform / opacity / filter / clip-path，
+   全部使用 animation-fill-mode: backwards —— 动画结束后不残留 transform，
+   不影响内部 position: fixed 浮层；prefers-reduced-motion 下整体关闭。
+   ============================================================================ */
+
+@keyframes inkRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+
+@keyframes inkSettle {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+/* 图表像毛笔从左到右写出来 */
+@keyframes inkDraw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes donutSweep {
+  from {
+    opacity: 0;
+    transform: rotate(-110deg) scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes goldThread {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes spineGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------- 1. 页面区块错峰入场（柔光上浮去雾） ---------- */
+.page-view > *,
+.stats-grid > * {
+  animation: inkRise 520ms var(--ease-silk) backwards;
+}
+
+.page-view > *:nth-child(1) { animation-delay: 0ms; }
+.page-view > *:nth-child(2) { animation-delay: 60ms; }
+.page-view > *:nth-child(3) { animation-delay: 120ms; }
+.page-view > *:nth-child(4) { animation-delay: 180ms; }
+.page-view > *:nth-child(5) { animation-delay: 240ms; }
+.page-view > *:nth-child(6) { animation-delay: 300ms; }
+.page-view > *:nth-child(n + 7) { animation-delay: 340ms; }
+
+.stats-grid > *:nth-child(1) { animation-delay: 80ms; }
+.stats-grid > *:nth-child(2) { animation-delay: 140ms; }
+.stats-grid > *:nth-child(3) { animation-delay: 200ms; }
+.stats-grid > *:nth-child(4) { animation-delay: 260ms; }
+
+/* ---------- 2. 关键数字墨迹沉降 ---------- */
+.stat-value,
+.savings-amount,
+.ws-ink-hero-val {
+  animation: inkSettle 680ms var(--ease-silk) 160ms backwards;
+}
+
+/* ---------- 3. 图表书写 / 环形图扫入 ---------- */
+.vspark-svg {
+  animation: inkDraw 1100ms var(--ease-silk) 280ms backwards;
+}
+
+.vchart-svg {
+  animation: inkDraw 1300ms var(--ease-silk) 200ms backwards;
+}
+
+.vdonut-svg {
+  animation: donutSweep 900ms var(--ease-spring) 200ms backwards;
+}
+
+/* ---------- 4. 深墨锚点卡顶部金线缓缓拉开 ---------- */
+.ink-card::after,
+.ws-ink-card::after {
+  transform-origin: 0 50%;
+  animation: goldThread 1600ms var(--ease-silk) 360ms backwards;
+}
+
+/* ---------- 5. 侧栏选中项书脊金线生长 ---------- */
+.nav-item.active::before {
+  transform-origin: 50% 50%;
+  animation: spineGrow 420ms var(--ease-spring) backwards;
+}
+
+/* ---------- 6. KPI 卡克制微浮 ---------- */
+.stats-grid > .card,
+.stats-grid > .ink-card {
+  transition:
+    transform var(--dur-fast) var(--ease-spring),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.stats-grid > .card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border);
+}
+
+.stats-grid > .ink-card:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- 7. 去掉「卡片套卡片」：收益 / 省钱拆解改为细线分栏 ---------- */
+.savings-metrics {
+  gap: 0;
+}
+
+.savings-item {
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--border-soft);
+  border-radius: 0;
+  padding: 6px 16px;
+  gap: 6px;
+}
+
+.savings-item-val {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 8. 页头操作区主次分明：次级按钮退为文字按钮 ---------- */
+.page-header .header-actions .btn-secondary {
+  background: transparent;
+  border-color: transparent;
+  color: var(--fg-2);
+}
+
+.page-header .header-actions .btn-secondary:hover:not(:disabled) {
+  background: var(--btn-ghost-hover);
+  border-color: var(--border-soft);
+  color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-view > *,
+  .stats-grid > *,
+  .stat-value,
+  .savings-amount,
+  .ws-ink-hero-val,
+  .vspark-svg,
+  .vchart-svg,
+  .vdonut-svg,
+  .ink-card::after,
+  .ws-ink-card::after,
+  .nav-item.active::before {
+    animation: none;
+  }
+
+  .stats-grid > .card:hover,
+  .stats-grid > .ink-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- 9. 个人工作台余额卡：存折横线纸 + 大号余额靠上，消除悬空留白 ---------- */
+.ws-hero-grid .ws-ink-card {
+  background-color: var(--surface-subtle);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--hairline-fill) 31px,
+    var(--hairline-fill) 32px
+  );
+  background-position: 0 14px;
+}
+
+.ws-hero-grid .ws-ink-card .ws-ink-hero-val {
+  margin-top: 22px;
+  margin-bottom: auto;
+  font-size: clamp(36px, 3.6vw, 52px);
+}
+
+/* ---------- 10. 公开页各有记忆点：状态页 = 监护纸带，定价页 = 打印账单 ---------- */
+
+/* 状态页：浅色监护纸 + 左侧状态书脊 + 底部心电纸带缓慢走纸 */
+html .p1-status-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--page-sheet);
+  color: var(--fg);
+  border-color: var(--border-soft);
+  box-shadow: var(--sheet-shadow);
+  padding: 26px 28px 54px 32px;
+}
+
+html .p1-status-hero::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--success);
+}
+
+html .p1-status-hero:has(.p1-status-dot.warn)::before {
+  background: var(--warn);
+}
+
+html .p1-status-hero:has(.p1-status-dot.danger)::before {
+  background: var(--danger);
+}
+
+html .p1-status-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  height: 28px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='28' viewBox='0 0 240 28'%3E%3Cpath d='M0 18 H70 L78 18 L84 6 L92 26 L98 12 L104 18 H170 L176 18 L180 10 L186 22 L190 18 H240' fill='none' stroke='%234f7a58' stroke-width='1.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 240px 28px;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  animation: monitorTape 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes monitorTape {
+  to {
+    background-position: -240px 0;
+  }
+}
+
+html .p1-status-hero-title {
+  color: var(--fg);
+  font-size: 30px;
+}
+
+html .p1-status-hero-sub,
+html .p1-status-kpi-label {
+  color: var(--muted);
+}
+
+html .p1-status-hero-kpis {
+  border-top: 1px dashed var(--border);
+}
+
+html .p1-status-kpi-val {
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+html .p1-status-overall-pill {
+  background: var(--paper);
+  border-color: var(--border-soft);
+  color: var(--fg);
+}
+
+/* 定价页：保留深墨，但做成撕下来的账单——锯齿底边 + 虚线裁切线 */
+html .p2a-hero {
+  padding-bottom: 40px;
+  -webkit-mask:
+    linear-gradient(#000, #000) top / 100% calc(100% - 9px) no-repeat,
+    radial-gradient(circle 6px at 8px 100%, transparent 5.5px, #000 6px) bottom left / 16px 9px repeat-x;
+  mask:
+    linear-gradient(#000, #000) top / 100% calc(100% - 9px) no-repeat,
+    radial-gradient(circle 6px at 8px 100%, transparent 5.5px, #000 6px) bottom left / 16px 9px repeat-x;
+}
+
+html .p2a-hero-strip {
+  border-top: 1px dashed var(--ink-border);
+}
+
+html .p2a-hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 19px;
+  letter-spacing: -0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p1-status-hero::after {
+    animation: none;
+  }
+}

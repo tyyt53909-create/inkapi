@@ -1,0 +1,562 @@
+/* ============================================================================
+   「新拟态浅色」Soft Neumorphism Design System ([data-ui-style="neumorphic"])
+   Tactile Ceramic-Slate Canvas × Dual-Light Extruded/Recessed Relief
+   ============================================================================ */
+
+html[data-ui-style='neumorphic'],
+html[data-ui-style='neumorphic'][data-theme='light'] {
+  color-scheme: light;
+
+  /* Unified ceramic-mist base: cards share canvas tone for true soft relief */
+  --paper: #e6ebf2;
+  --paper-2: #dde4ee;
+  --page-sheet: #e6ebf2;
+  --bg: #e6ebf2;
+  --surface: #e6ebf2;
+  --surface-subtle: #dfe5ee;
+  --hover: #dce3ed;
+  --topbar-bg: rgba(230, 235, 242, 0.88);
+  --topbar-ws-bg: rgba(230, 235, 242, 0.9);
+  --backdrop-bg: rgba(30, 41, 59, 0.28);
+  --backdrop-drawer: rgba(30, 41, 59, 0.24);
+
+  /* Sculpted cobalt-indigo anchor card */
+  --ink-bg: linear-gradient(145deg, #4d6bf3 0%, #3a54d4 100%);
+  --ink-fg: #ffffff;
+  --ink-muted: rgba(241, 245, 249, 0.9);
+  --ink-border: rgba(255, 255, 255, 0.28);
+  --ink-chip-bg: rgba(255, 255, 255, 0.14);
+  --ink-chip-bg-strong: rgba(255, 255, 255, 0.22);
+
+  /* Crisp cool-slate text scale (high contrast on #e6ebf2) */
+  --fg: #1e293b;
+  --fg-2: #475569;
+  --muted: #64748b;
+  --meta: #74849b;
+
+  /* Translucent rim borders (subtle specular edge instead of harsh lines) */
+  --border-soft: rgba(255, 255, 255, 0.58);
+  --border: rgba(163, 177, 198, 0.42);
+  --border-strong: rgba(130, 148, 174, 0.55);
+  --divider-fade: rgba(163, 177, 198, 0.28);
+  --hairline-fill: rgba(148, 163, 184, 0.18);
+
+  /* Tactile cobalt-indigo signal accent */
+  --accent: #4c6ef5;
+  --accent-on: #ffffff;
+  --accent-hover: #3b5bdb;
+  --accent-active: #364fc7;
+  --accent-soft: rgba(76, 110, 245, 0.13);
+  --accent-bg: rgba(76, 110, 245, 0.085);
+  --accent-border: rgba(76, 110, 245, 0.34);
+  --gold: #ffffff;
+  --gold-on: #364fc7;
+  --gold-soft: rgba(255, 255, 255, 0.92);
+  --gold-glow: rgba(76, 110, 245, 0.34);
+
+  --btn-primary-bg: #4c6ef5;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover: #3b5bdb;
+  --btn-ghost-hover: rgba(76, 110, 245, 0.07);
+
+  /* Soft ceramic semantic tones */
+  --success: #16a34a;
+  --success-text: #15803d;
+  --success-soft: rgba(22, 163, 74, 0.13);
+  --success-tint: rgba(22, 163, 74, 0.08);
+  --success-border: rgba(22, 163, 74, 0.28);
+
+  --warn: #d97706;
+  --warn-text: #b45309;
+  --warn-soft: rgba(217, 119, 6, 0.13);
+  --warn-border: rgba(217, 119, 6, 0.28);
+
+  --danger: #dc2626;
+  --danger-text: #b91c1c;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --danger-tint: rgba(220, 38, 38, 0.07);
+  --danger-border: rgba(220, 38, 38, 0.28);
+  --danger-border-strong: rgba(220, 38, 38, 0.48);
+
+  /* Clean geometric rounded sans display */
+  --font-display: 'Plus Jakarta Sans', 'Inter', 'HarmonyOS Sans SC', 'PingFang SC',
+    -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Plush tactile corners */
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Dual light-source Neumorphic elevation tokens */
+  --neu-light: rgba(255, 255, 255, 0.92);
+  --neu-dark: rgba(163, 177, 198, 0.62);
+  --neu-dark-soft: rgba(163, 177, 198, 0.46);
+  --neu-shadow-edge: rgba(163, 177, 198, 0.24);
+  --neu-rim: rgba(255, 255, 255, 0.68);
+  --neu-accent-grad: linear-gradient(145deg, #5c7cfa 0%, #3b5bdb 100%);
+  --neu-accent-grad-hover: linear-gradient(145deg, #4c6ef5 0%, #364fc7 100%);
+  --neu-accent-shadow: 4px 4px 12px rgba(76, 110, 245, 0.36), -3px -3px 8px var(--neu-light);
+  --neu-accent-shadow-hover: 6px 6px 16px rgba(76, 110, 245, 0.42), -4px -4px 10px var(--neu-light);
+  --neu-out: 8px 8px 18px var(--neu-dark), -8px -8px 18px var(--neu-light);
+  --neu-out-sm: 4px 4px 10px var(--neu-dark-soft), -4px -4px 10px var(--neu-light);
+  --neu-out-xs: 2.5px 2.5px 6px var(--neu-dark-soft), -2.5px -2.5px 6px var(--neu-light);
+  --neu-in: inset 4px 4px 9px var(--neu-dark-soft), inset -4px -4px 9px var(--neu-light);
+  --neu-in-sm: inset 2.5px 2.5px 5px var(--neu-dark-soft), inset -2.5px -2.5px 5px var(--neu-light);
+
+  --elev-card: var(--neu-out);
+  --elev-hover: 11px 11px 22px rgba(163, 177, 198, 0.68), -11px -11px 22px rgba(255, 255, 255, 0.96);
+  --elev-raised: 14px 14px 32px rgba(130, 146, 170, 0.56), -12px -12px 26px rgba(255, 255, 255, 0.88);
+  --elev-ink: 10px 14px 28px rgba(76, 110, 245, 0.32), -6px -6px 16px rgba(255, 255, 255, 0.78);
+  --elev-soft-xs: var(--neu-out-xs);
+  --elev-soft-sm: var(--neu-out-sm);
+  --sheet-shadow: var(--neu-out);
+  --drawer-shadow: -12px 0 36px rgba(130, 146, 170, 0.42);
+  --focus-ring: 0 0 0 3px rgba(76, 110, 245, 0.28);
+
+  --chart-1: #4c6ef5;
+  --chart-2: #16a34a;
+  --chart-3: #0ea5e9;
+  --chart-4: #f59e0b;
+  --chart-5: #8b5cf6;
+  --chart-accent: #4c6ef5;
+  --chart-ink: #334155;
+  --chart-track: #d9e0ea;
+  --chart-grid: rgba(100, 116, 139, 0.12);
+}
+
+/* Soft Dark Clay Companion ([data-ui-style="neumorphic"][data-theme="dark"]) */
+html[data-ui-style='neumorphic'][data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #1e232c;
+  --paper-2: #1a1f27;
+  --page-sheet: #1e232c;
+  --bg: #1e232c;
+  --surface: #1e232c;
+  --surface-subtle: #191e26;
+  --hover: #252b36;
+  --topbar-bg: rgba(30, 35, 44, 0.9);
+  --topbar-ws-bg: rgba(30, 35, 44, 0.92);
+  --backdrop-bg: rgba(8, 11, 16, 0.65);
+
+  --ink-bg: linear-gradient(145deg, #4361ee 0%, #3046b8 100%);
+  --ink-fg: #f8fafc;
+  --ink-muted: rgba(226, 232, 240, 0.8);
+  --ink-border: rgba(255, 255, 255, 0.16);
+  --ink-chip-bg: rgba(255, 255, 255, 0.12);
+  --ink-chip-bg-strong: rgba(255, 255, 255, 0.2);
+
+  --fg: #e2e8f0;
+  --fg-2: #b4c0d0;
+  --muted: #8b99ae;
+  --meta: #74849a;
+
+  --border-soft: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --accent: #6c8cff;
+  --accent-on: #0f172a;
+  --accent-hover: #839eff;
+  --accent-active: #5778f5;
+  --accent-soft: rgba(108, 140, 255, 0.18);
+  --accent-bg: rgba(108, 140, 255, 0.12);
+  --accent-border: rgba(108, 140, 255, 0.36);
+  --gold: #ffffff;
+  --gold-on: #1e3a8a;
+  --gold-soft: rgba(255, 255, 255, 0.9);
+
+  --btn-primary-bg: #6c8cff;
+  --btn-primary-fg: #0b1120;
+  --btn-primary-hover: #839eff;
+
+  --neu-light: rgba(45, 53, 67, 0.72);
+  --neu-dark: rgba(11, 14, 20, 0.78);
+  --neu-dark-soft: rgba(11, 14, 20, 0.65);
+  --neu-shadow-edge: rgba(0, 0, 0, 0.36);
+  --neu-rim: rgba(255, 255, 255, 0.06);
+  --neu-accent-grad: linear-gradient(145deg, #7492ff 0%, #4c6ef5 100%);
+  --neu-accent-grad-hover: linear-gradient(145deg, #86a1ff 0%, #5c7cfa 100%);
+  --neu-accent-shadow: 4px 4px 12px rgba(0, 0, 0, 0.45), -3px -3px 8px var(--neu-light);
+  --neu-accent-shadow-hover: 6px 6px 16px rgba(0, 0, 0, 0.55), -4px -4px 10px var(--neu-light);
+  --neu-out: 7px 7px 16px var(--neu-dark), -6px -6px 14px var(--neu-light);
+  --neu-out-sm: 4px 4px 9px var(--neu-dark-soft), -3px -3px 8px var(--neu-light);
+  --neu-out-xs: 2px 2px 5px var(--neu-dark-soft), -2px -2px 5px var(--neu-light);
+  --neu-in: inset 4px 4px 8px var(--neu-dark-soft), inset -3px -3px 7px var(--neu-light);
+  --neu-in-sm: inset 2.5px 2.5px 5px var(--neu-dark-soft), inset -2px -2px 4px var(--neu-light);
+
+  --elev-card: var(--neu-out);
+  --elev-hover: 9px 9px 20px var(--neu-dark), -7px -7px 16px var(--neu-light);
+  --elev-raised: 14px 14px 30px rgba(0, 0, 0, 0.7), -8px -8px 18px var(--neu-light);
+  --elev-ink: 10px 14px 28px rgba(67, 97, 238, 0.34), -4px -4px 12px var(--neu-light);
+  --chart-track: #141820;
+}
+
+/* Canvas & Smooth Tactile Atmosphere */
+html[data-ui-style='neumorphic'] body {
+  background: var(--paper);
+  background-image: none;
+}
+
+/* Sidebar & Topbar */
+html[data-ui-style='neumorphic'] .sidebar {
+  background: var(--paper);
+  border-right: 1px solid var(--border-soft);
+  box-shadow: 6px 0 18px var(--neu-shadow-edge);
+}
+
+html[data-ui-style='neumorphic'][data-theme='dark'] .sidebar {
+  box-shadow: 6px 0 18px rgba(0, 0, 0, 0.36);
+}
+
+html[data-ui-style='neumorphic'] .brand-mark,
+html[data-ui-style='neumorphic'] .brand-badge {
+  border-radius: 14px;
+  background: var(--neu-accent-grad);
+  color: var(--accent-on);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: var(--neu-accent-shadow);
+}
+
+html[data-ui-style='neumorphic'] .nav-item {
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: box-shadow 160ms ease, background 160ms ease, color 160ms ease;
+}
+
+html[data-ui-style='neumorphic'] .nav-item:hover {
+  background: var(--paper);
+  box-shadow: var(--neu-out-xs);
+  color: var(--fg);
+}
+
+html[data-ui-style='neumorphic'] .nav-item.active {
+  background: var(--paper);
+  color: var(--accent);
+  font-weight: 650;
+  border-color: var(--neu-rim);
+  box-shadow: var(--neu-in-sm);
+}
+
+html[data-ui-style='neumorphic'] .nav-item.active::before {
+  background: var(--accent);
+  width: 4px;
+  border-radius: 99px;
+}
+
+html[data-ui-style='neumorphic'] .mobile-topbar,
+html[data-ui-style='neumorphic'] .ws-topbar,
+html[data-ui-style='neumorphic'] .p1-status-topbar {
+  background: var(--topbar-bg);
+  border-bottom: 1px solid var(--neu-rim);
+  box-shadow: 0 4px 14px var(--neu-shadow-edge);
+}
+
+/* Headings & Display Typography */
+html[data-ui-style='neumorphic'] .page-title {
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+/* Extruded Ceramic Cards & Surfaces */
+html[data-ui-style='neumorphic'] .card,
+html[data-ui-style='neumorphic'] .stat-card,
+html[data-ui-style='neumorphic'] .ws-ink-card,
+html[data-ui-style='neumorphic'] .uwp-billing-kpi,
+html[data-ui-style='neumorphic'] .uwp-dualtrack-strip,
+html[data-ui-style='neumorphic'] .uwp-plan-card,
+html[data-ui-style='neumorphic'] .uwp-topup-section,
+html[data-ui-style='neumorphic'] .p1-savings-card,
+html[data-ui-style='neumorphic'] .p1-quickstart-card,
+html[data-ui-style='neumorphic'] .p1-checklist-card,
+html[data-ui-style='neumorphic'] .p1-status-hero,
+html[data-ui-style='neumorphic'] .p1-status-sheet,
+html[data-ui-style='neumorphic'] .org-hero-card,
+html[data-ui-style='neumorphic'] .login-card,
+html[data-ui-style='neumorphic'] .modal-panel,
+html[data-ui-style='neumorphic'] .sheet-panel,
+html[data-ui-style='neumorphic'] .cmdk-panel,
+html[data-ui-style='neumorphic'] .cmd-palette-panel {
+  background: var(--paper);
+  border: 1px solid var(--neu-rim);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--neu-out);
+}
+
+html[data-ui-style='neumorphic'] .ws-ink-card {
+  color: var(--fg);
+}
+
+html[data-ui-style='neumorphic'] .sheet-panel {
+  border-radius: 24px 0 0 24px;
+  box-shadow: var(--drawer-shadow);
+}
+
+/* Sculpted Featured / Anchor Cards */
+html[data-ui-style='neumorphic'] .uwp-plan-card.is-featured,
+html[data-ui-style='neumorphic'] .ink-card {
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: var(--elev-ink);
+}
+
+html[data-ui-style='neumorphic'] .ink-card .stat-label,
+html[data-ui-style='neumorphic'] .ink-card .stat-meta {
+  color: var(--ink-muted);
+}
+
+html[data-ui-style='neumorphic'] .uwp-plan-card.is-featured .uwp-plan-leverage {
+  background: var(--ink-chip-bg);
+  border-left-color: var(--ink-fg);
+  color: var(--ink-fg);
+}
+
+html[data-ui-style='neumorphic'] .ws-ink-card::before,
+html[data-ui-style='neumorphic'] .ws-ink-card::after {
+  display: none;
+}
+
+/* Sub-cards & Interactive Tiles */
+html[data-ui-style='neumorphic'] .uwp-topup-card,
+html[data-ui-style='neumorphic'] .ws-pulse-cell,
+html[data-ui-style='neumorphic'] .p1-savings-block,
+html[data-ui-style='neumorphic'] .ui-style-card {
+  background: var(--paper);
+  border: 1px solid var(--neu-rim);
+  border-radius: var(--radius-md);
+  box-shadow: var(--neu-out-sm);
+}
+
+html[data-ui-style='neumorphic'] .ws-cockpit-track {
+  background: var(--paper);
+  border: 1px solid var(--neu-rim);
+  border-radius: var(--radius-md);
+  box-shadow: var(--neu-in-sm);
+}
+
+html[data-ui-style='neumorphic'] .ws-cockpit-track.is-plan {
+  border-left: 3px solid var(--success);
+}
+
+html[data-ui-style='neumorphic'] .ws-cockpit-track.is-payg {
+  border-left: 3px solid var(--accent);
+}
+
+html[data-ui-style='neumorphic'] .uwp-topup-card:hover,
+html[data-ui-style='neumorphic'] .ui-style-card:hover {
+  box-shadow: var(--neu-out);
+  transform: translateY(-2px);
+}
+
+html[data-ui-style='neumorphic'] .uwp-topup-card:active,
+html[data-ui-style='neumorphic'] .ui-style-card.is-selected {
+  box-shadow: var(--neu-in-sm);
+  border-color: var(--accent-border);
+  transform: translateY(0);
+}
+
+html[data-ui-style='neumorphic'] .uwp-topup-card.has-bonus {
+  background: linear-gradient(155deg, var(--accent-soft), var(--paper) 65%);
+  border-color: var(--accent-border);
+}
+
+/* Recessed Wells: Inputs, Selects, Segmented Trays, Filter Bars, Tracks */
+html[data-ui-style='neumorphic'] input:not([type='checkbox']):not([type='radio']):not([type='color']),
+html[data-ui-style='neumorphic'] select,
+html[data-ui-style='neumorphic'] textarea {
+  background: var(--paper);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--neu-in-sm);
+  color: var(--fg);
+}
+
+html[data-ui-style='neumorphic'] input:not([type='checkbox']):not([type='radio']):not([type='color']):focus,
+html[data-ui-style='neumorphic'] select:focus,
+html[data-ui-style='neumorphic'] textarea:focus {
+  border-color: var(--accent-border);
+  box-shadow: var(--neu-in-sm), var(--focus-ring);
+}
+
+html[data-ui-style='neumorphic'] .segmented,
+html[data-ui-style='neumorphic'] .uwp-billing-subnav,
+html[data-ui-style='neumorphic'] .uwp-offpeak-chip,
+html[data-ui-style='neumorphic'] .ws-cockpit-seg-toggle {
+  background: var(--paper);
+  border: 1px solid var(--divider-fade);
+  border-radius: var(--radius-md);
+  box-shadow: var(--neu-in-sm);
+}
+
+html[data-ui-style='neumorphic'] .segmented button.active,
+html[data-ui-style='neumorphic'] .uwp-billing-subnav-btn.is-active,
+html[data-ui-style='neumorphic'] .ws-cockpit-seg-toggle button.is-active {
+  background: var(--paper);
+  color: var(--accent);
+  border-color: var(--neu-rim);
+  box-shadow: var(--neu-out-xs);
+}
+
+html[data-ui-style='neumorphic'] .uwp-ledger-filterbar {
+  background: var(--surface-subtle);
+  border-top: 1px solid var(--divider-fade);
+  border-bottom: 1px solid var(--divider-fade);
+}
+
+html[data-ui-style='neumorphic'] .uwp-filter-chip {
+  background: var(--paper);
+  border: 1px solid var(--neu-rim);
+  box-shadow: var(--neu-out-xs);
+  color: var(--fg-2);
+}
+
+html[data-ui-style='neumorphic'] .uwp-filter-chip:hover {
+  color: var(--accent);
+}
+
+html[data-ui-style='neumorphic'] .uwp-filter-chip.is-active {
+  background: var(--neu-accent-grad);
+  color: var(--accent-on);
+  border-color: transparent;
+  box-shadow: var(--neu-accent-shadow);
+}
+
+/* Tactile Extruded Buttons */
+html[data-ui-style='neumorphic'] .btn,
+html[data-ui-style='neumorphic'] .theme-toggle-btn,
+html[data-ui-style='neumorphic'] .ws-ink-btn {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--neu-rim);
+  box-shadow: var(--neu-out-xs);
+  transition: transform 120ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+html[data-ui-style='neumorphic'] .btn-secondary,
+html[data-ui-style='neumorphic'] .theme-toggle-btn {
+  background: var(--paper);
+  color: var(--fg);
+}
+
+html[data-ui-style='neumorphic'] .btn-secondary:hover:not(:disabled),
+html[data-ui-style='neumorphic'] .theme-toggle-btn:hover {
+  background: var(--paper);
+  color: var(--accent);
+  box-shadow: var(--neu-out-sm);
+}
+
+html[data-ui-style='neumorphic'] .btn-primary {
+  background: var(--neu-accent-grad);
+  color: var(--btn-primary-fg);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: var(--neu-accent-shadow);
+}
+
+html[data-ui-style='neumorphic'] .btn-primary:hover:not(:disabled) {
+  background: var(--neu-accent-grad-hover);
+  box-shadow: var(--neu-accent-shadow-hover);
+}
+
+html[data-ui-style='neumorphic'] .btn-primary::after,
+html[data-ui-style='neumorphic'] .btn-accent::after {
+  display: none;
+}
+
+html[data-ui-style='neumorphic'] .btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-ui-style='neumorphic'] .btn-ghost:hover:not(:disabled) {
+  background: var(--paper);
+  border-color: var(--neu-rim);
+  box-shadow: var(--neu-out-xs);
+}
+
+/* Pressed state last so it wins over the raised :hover shadows */
+html[data-ui-style='neumorphic'] .btn:active:not(:disabled),
+html[data-ui-style='neumorphic'] .theme-toggle-btn:active,
+html[data-ui-style='neumorphic'] .ws-ink-btn:active {
+  box-shadow: var(--neu-in-sm);
+  transform: scale(0.985);
+}
+
+/* Pressed relief must win over :hover shadows regardless of button variant */
+html[data-ui-style='neumorphic'] .btn:active:not(:disabled),
+html[data-ui-style='neumorphic'] .theme-toggle-btn:active {
+  box-shadow: var(--neu-in-sm);
+  transform: scale(0.985);
+}
+
+/* Pills, Badges, Icon Chips & Toggle Switches */
+html[data-ui-style='neumorphic'] .pill {
+  border-radius: var(--radius-pill);
+  box-shadow: var(--neu-out-xs);
+  border-color: var(--neu-rim);
+}
+
+html[data-ui-style='neumorphic'] .uwp-icon-chip,
+html[data-ui-style='neumorphic'] .uwp-billing-kpi-icon {
+  background: var(--paper);
+  border: 1px solid var(--neu-rim);
+  box-shadow: var(--neu-out-xs);
+  border-radius: 11px;
+}
+
+html[data-ui-style='neumorphic'] .toggle {
+  background: var(--paper);
+  border: 1px solid var(--divider-fade);
+  box-shadow: var(--neu-in-sm);
+}
+
+html[data-ui-style='neumorphic'] .toggle.on {
+  background: var(--neu-accent-grad);
+  border-color: transparent;
+  box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+html[data-ui-style='neumorphic'] .toggle-knob {
+  box-shadow: 2px 2px 5px rgba(100, 116, 139, 0.42);
+}
+
+/* Tables & Progress Tracks */
+html[data-ui-style='neumorphic'] .table-wrap {
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  border: 1px solid var(--neu-rim);
+  box-shadow: var(--neu-in-sm);
+}
+
+html[data-ui-style='neumorphic'] table thead th {
+  background: rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(163, 177, 198, 0.32);
+}
+
+html[data-ui-style='neumorphic'] .uwp-plan-leverage {
+  background: var(--paper);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--neu-in-sm);
+  border-radius: 12px;
+}
+
+html[data-ui-style='neumorphic'] .uwp-plan-credits-eq {
+  background: var(--paper);
+  box-shadow: var(--neu-in-sm);
+}
+
+html[data-ui-style='neumorphic'] .uwp-plan-card.is-featured .uwp-plan-credits-eq {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+  color: #ffffff;
+}
+
+html[data-ui-style='neumorphic'] .modal-header,
+html[data-ui-style='neumorphic'] .modal-footer,
+html[data-ui-style='neumorphic'] .sheet-header,
+html[data-ui-style='neumorphic'] .sheet-footer {
+  background: var(--paper);
+  border-color: rgba(163, 177, 198, 0.3);
+}

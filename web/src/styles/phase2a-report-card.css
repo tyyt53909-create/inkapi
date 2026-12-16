@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Phase 2A — Warm-Paper Monthly Savings Report Card & Trust Warranty Badges
+   100% semantic design tokens from tokens.css (light Warm Paper + dark mode)
+   ========================================================================== */
+
+/* ---------- Trust Warranty Banner (StatusPage & SavingsTransparencyCard) ---------- */
+
+.p2a-trust-sheet {
+  background: var(--page-sheet, var(--bg));
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  box-shadow: var(--elev-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.p2a-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.p2a-trust-tile {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  background: var(--paper, var(--surface-subtle));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color var(--dur-instant) var(--ease-out);
+}
+
+.p2a-trust-tile:hover {
+  border-color: var(--border);
+}
+
+.p2a-trust-tile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-2);
+}
+
+.p2a-trust-tile-val {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--fg);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-trust-tile-val.success {
+  color: var(--success-text, var(--success));
+}
+
+.p2a-trust-tile-val.accent {
+  color: var(--accent);
+}
+
+.p2a-trust-tile-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.p2a-trust-inline-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background: var(--paper, var(--surface-subtle));
+}
+
+.p2a-trust-inline-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Warm-Paper Editorial Monthly Savings Report Card ---------- */
+
+.p2a-report-wrap {
+  margin-top: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--page-sheet, var(--bg));
+  background-image:
+    linear-gradient(to right, var(--grid-line, var(--border-soft)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line, var(--border-soft)) 1px, transparent 1px);
+  background-size: 24px 24px;
+  box-shadow: var(--sheet-shadow, var(--elev-card));
+  overflow: hidden;
+  position: relative;
+}
+
+.p2a-report-wrap::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--gold, var(--accent)),
+    var(--success)
+  );
+}
+
+.p2a-report-inner {
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.p2a-report-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.p2a-report-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.p2a-report-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  line-height: 1.25;
+}
+
+.p2a-report-subtitle {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.p2a-report-hero {
+  background: var(--ink-bg);
+  color: var(--ink-fg);
+  border: 1px solid var(--ink-border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.p2a-report-hero-label {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.p2a-report-hero-amount {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--gold, var(--ink-fg));
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-report-hero-sub {
+  margin-top: 6px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-report-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.p2a-report-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--ink-chip-bg);
+  border: 1px solid var(--ink-border);
+  font-size: 12px;
+  color: var(--ink-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-report-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.p2a-report-pillar {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 15px;
+  background: var(--paper, var(--surface-subtle));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.p2a-report-pillar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--fg-2);
+}
+
+.p2a-report-pillar-val {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--fg);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.p2a-report-pillar-val.success {
+  color: var(--success-text, var(--success));
+}
+
+.p2a-report-pillar-val.accent {
+  color: var(--accent);
+}
+
+.p2a-report-pillar-detail {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-report-offpeak {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-size: 12.5px;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.p2a-report-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.p2a-report-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.p2a-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.p2a-report-feedback {
+  font-size: 12px;
+  color: var(--success-text, var(--success));
+  font-weight: 500;
+}
+
+@media (max-width: 780px) {
+  .p2a-trust-grid,
+  .p2a-report-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .p2a-report-inner {
+    padding: 16px;
+  }
+
+  .p2a-report-hero-amount {
+    font-size: 28px;
+  }
+}
